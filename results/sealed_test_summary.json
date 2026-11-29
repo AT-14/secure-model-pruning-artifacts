@@ -1,0 +1,50 @@
+{
+  "mobilenet_v3_small_cifar__40pct_target": {
+    "max": 46.58,
+    "mean_top1_percent": 41.21,
+    "min": 31.27,
+    "n": 24
+  },
+  "mobilenet_v3_small_cifar__dense": {
+    "max": 46.52,
+    "mean_top1_percent": 45.67,
+    "min": 43.83,
+    "n": 6
+  },
+  "resnet34_cifar__25pct_target": {
+    "max": 78.34,
+    "mean_top1_percent": 77.77,
+    "min": 77.1,
+    "n": 20
+  },
+  "resnet34_cifar__40pct_target": {
+    "max": 78.23,
+    "mean_top1_percent": 77.43,
+    "min": 76.43,
+    "n": 40
+  },
+  "resnet34_cifar__dense": {
+    "max": 78.86,
+    "mean_top1_percent": 78.48,
+    "min": 78.02,
+    "n": 10
+  },
+  "vgg16_bn_cifar__25pct_target": {
+    "max": 73.58,
+    "mean_top1_percent": 73.26,
+    "min": 72.56,
+    "n": 20
+  },
+  "vgg16_bn_cifar__40pct_target": {
+    "max": 73.54,
+    "mean_top1_percent": 72.85,
+    "min": 71.93,
+    "n": 40
+  },
+  "vgg16_bn_cifar__dense": {
+    "max": 74.58,
+    "mean_top1_percent": 73.72,
+    "min": 72.99,
+    "n": 10
+  }
+}

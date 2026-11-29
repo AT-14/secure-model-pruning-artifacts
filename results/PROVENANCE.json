@@ -1,0 +1,133 @@
+{
+  "note": "Integrity anchors for the shipped artifact set. Each hash is the SHA-256 of the shipped file; each 'origin' states, in plain language, which measurement produced it. The digest-verified execution chain (protocol locks, per-job manifests, kernel logs) is retained in the authors' private evidence set and can be audited on request.",
+  "hashed_files": {
+    "results/experiment_registry.json": {
+      "sha256": "7e7a38f2b8f759e2d2e02d6841290f095b44421214e48ad3e5945da5009ad113",
+      "origin": "frozen close-out registry of the execution phase (13 units / 170 jobs)"
+    },
+    "results/sealed_test_release.json": {
+      "sha256": "eb15828a5639daab891a3000631fcc9e4ada26962ef1994ad6d2b86d1e989b5b",
+      "origin": "the single blind evaluation of all 170 checkpoints against the withheld test set"
+    },
+    "results/sealed_outcome_points.json": {
+      "sha256": "daa2ffdb1dc457740f3c95ee9a451e72c72439a791ee6b1e862e1b7071026fb2",
+      "origin": "derived: pruning rows of the sealed release keyed for plotting"
+    },
+    "results/sealed_test_summary.json": {
+      "sha256": "a4d18ed2bce3c9ea1961b91471a00b830e9890a36938d1742b267bd14be6e16f",
+      "origin": "derived by notebooks/01: per-tier accuracy means"
+    },
+    "results/hardware_efficiency.json": {
+      "sha256": "c8d3e415866dd920bdb676e22144ebf447fef21d59b3344af31b7c7fd5874bdc",
+      "origin": "authenticated aggregate of 288 paired T4 inference measurements"
+    },
+    "results/hardware_efficiency_summary.json": {
+      "sha256": "e232987e032bc39c4ec65ae8a88d7d6a9fe217f061999c43bf67b73eab16f7ce",
+      "origin": "derived by notebooks/02: medians, ratios, correlation"
+    },
+    "results/timing_harness.csv": {
+      "sha256": "d09b29108bdfc4801391219e692ac96e0e076c71f38983d3e9bc33d1359b142c",
+      "origin": "early standalone timing harness on the same GPU"
+    },
+    "paper/manuscript.pdf": {
+      "sha256": "ebab4d789a6fa050f15609243673785c96d082aee2bfa5e973c531b9b259f990",
+      "origin": "compiled manuscript (Neurocomputing format)"
+    },
+    "paper/manuscript.tex": {
+      "sha256": "76f715d6dd175df604ec423c4b2cfa1188eb63873cfce6ccae7871fa7b7a0e02",
+      "origin": "manuscript LaTeX source (Neurocomputing format)"
+    },
+    "paper/highlights.txt": {
+      "sha256": "0a9d4e77b0c1e99583250625f031d0d9e232795743f0ab527dc595d0c98f5605",
+      "origin": "highlights list (3-5 bullets, <=85 characters each)"
+    },
+    "figures/pareto_accuracy_macs.png": {
+      "sha256": "7ded91bb2fd4cb36bde024e1bc01d248f15dc7bc0a28d490249a8859f42d1208",
+      "origin": "generated from the 13 technical reports plus the sealed-test release"
+    },
+    "figures/seed_consistency.png": {
+      "sha256": "b8aa9a4c9416ba773945759aa652fd86214c7f62e5c451ea9fb1eed0ae00c648",
+      "origin": "generated from the same sources (per-architecture seed spread)"
+    },
+    "figures/achieved_vs_requested_budget.png": {
+      "sha256": "78159a8945b2face7641d5289cc235faa60654a9c0180caf6a9a4eb84dd2c2e9",
+      "origin": "generated from the 13 technical reports (budget fidelity)"
+    },
+    "figures/sealed_accuracy_summary.png": {
+      "sha256": "5b344511f890067ff2e5d49a624b071c803a12701585424424937e68f11e2f5d",
+      "origin": "derived by notebooks/01"
+    },
+    "figures/latency_vs_macs_scatter.png": {
+      "sha256": "814e8db3ff70fa8cb93dae5e4234489143808dd19af5ac3a74b8781faa14913e",
+      "origin": "derived by notebooks/02"
+    },
+    "code/pilot.py": {
+      "sha256": "74058075f5f84f1dcd257e6a3be0e73c772b1809c0ef3459dd0175e0eaad80ab",
+      "origin": "the training/pruning driver, byte-identical to the audited version"
+    },
+    "code/aggregate_evaluator.py": {
+      "sha256": "9b0ef28f7ee1560f83e1b31de988d5ef10c35472f3d88a5ba3c6c5dc06662beb",
+      "origin": "the aggregate-only evaluator applied to the released rows"
+    },
+    "reproduce.py": {
+      "sha256": "14a0affa8c1fb1c7a24ed21051aa2cdca0065724937ec7085b26a1f5dfb406ef",
+      "origin": "one-command re-derivation of the paper's headline numbers"
+    },
+    "CITATION.cff": {
+      "sha256": "cc508aed48aa0b218f73d9181129f67f1bd41c303c31e414064fdf5d01884cab",
+      "origin": "citation metadata"
+    },
+    "results/technical_reports/mobilenet_v3_small_cifar_seed_2026.json": {
+      "sha256": "f6b1e741c723dd7ba6b7b019a4670e054eca00b9643e41f681d26fa2a2c98497",
+      "origin": "per-unit technical report (one per architecture-seed unit)"
+    },
+    "results/technical_reports/mobilenet_v3_small_cifar_seed_2027.json": {
+      "sha256": "328dd4dbb0e3a8526e7a07552d3713665f09810dda68c35d94df65fd8190e3bb",
+      "origin": "per-unit technical report (one per architecture-seed unit)"
+    },
+    "results/technical_reports/mobilenet_v3_small_cifar_seed_2028.json": {
+      "sha256": "6f3203c1cdb3e2f7e4455de048644654fa31386477fa57ec700d9ff647498f59",
+      "origin": "per-unit technical report (one per architecture-seed unit)"
+    },
+    "results/technical_reports/resnet34_cifar_seed_2026.json": {
+      "sha256": "cbf06578c45dc62d6cc2ab378cf505319a6240917c6024cc24af9a77045b9a5f",
+      "origin": "per-unit technical report (one per architecture-seed unit)"
+    },
+    "results/technical_reports/resnet34_cifar_seed_2027.json": {
+      "sha256": "029c5cbbff8fbaf76c34340dcf8fe003957315fd49ed3426e1415450fd119c72",
+      "origin": "per-unit technical report (one per architecture-seed unit)"
+    },
+    "results/technical_reports/resnet34_cifar_seed_2028.json": {
+      "sha256": "7294bb2324fc10b9caa37b9e0164b07c8ffba6d9d5e02464397138cc7a0baf30",
+      "origin": "per-unit technical report (one per architecture-seed unit)"
+    },
+    "results/technical_reports/resnet34_cifar_seed_2029.json": {
+      "sha256": "4664179593a7112130b4221003f5a07665a3c0aae76e06a158180478c02037d6",
+      "origin": "per-unit technical report (one per architecture-seed unit)"
+    },
+    "results/technical_reports/resnet34_cifar_seed_2030.json": {
+      "sha256": "c3b3a6d3af510b908305d4d8adfd86ad2e01c5292b107198a9c9d923487a1387",
+      "origin": "per-unit technical report (one per architecture-seed unit)"
+    },
+    "results/technical_reports/vgg16_bn_cifar_seed_2026.json": {
+      "sha256": "79a590ea739182e647bf123bb6b97fbc7f7aed35e530a9df4565ed570dd17291",
+      "origin": "per-unit technical report (one per architecture-seed unit)"
+    },
+    "results/technical_reports/vgg16_bn_cifar_seed_2027.json": {
+      "sha256": "8b6a30657659bddfdafa7a8475f91b2bf5e264a7443eea6a5de71742a0499d07",
+      "origin": "per-unit technical report (one per architecture-seed unit)"
+    },
+    "results/technical_reports/vgg16_bn_cifar_seed_2028.json": {
+      "sha256": "ec64147e99e46577b48cf59aa858a1c049467992e909e7fc436eff1f5acd1305",
+      "origin": "per-unit technical report (one per architecture-seed unit)"
+    },
+    "results/technical_reports/vgg16_bn_cifar_seed_2029.json": {
+      "sha256": "3fd5e14325efd21c62030401a5d23dbd7c151fe5a3b12791d79833b2c180251e",
+      "origin": "per-unit technical report (one per architecture-seed unit)"
+    },
+    "results/technical_reports/vgg16_bn_cifar_seed_2030.json": {
+      "sha256": "e535e0fe57ffd4f58d8c261fa319807af1f8268032cc5220cb87ab18206c71ea",
+      "origin": "per-unit technical report (one per architecture-seed unit)"
+    }
+  }
+}

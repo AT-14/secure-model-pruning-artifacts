@@ -1,0 +1,1015 @@
+{
+  "points": [
+    {
+      "architecture": "mobilenet_v3_small_cifar",
+      "condition": "global_l2_one_shot_architecture_trained_from_scratch",
+      "seed": 2026,
+      "target_budget": 0.4,
+      "top1_percent": 43.03
+    },
+    {
+      "architecture": "mobilenet_v3_small_cifar",
+      "condition": "global_l2_one_shot_protected",
+      "seed": 2026,
+      "target_budget": 0.4,
+      "top1_percent": 40.38
+    },
+    {
+      "architecture": "mobilenet_v3_small_cifar",
+      "condition": "global_l2_one_shot_unprotected",
+      "seed": 2026,
+      "target_budget": 0.4,
+      "top1_percent": 42.67
+    },
+    {
+      "architecture": "mobilenet_v3_small_cifar",
+      "condition": "global_l2_progressive_protected",
+      "seed": 2026,
+      "target_budget": 0.4,
+      "top1_percent": 32.01
+    },
+    {
+      "architecture": "mobilenet_v3_small_cifar",
+      "condition": "global_l2_progressive_unprotected",
+      "seed": 2026,
+      "target_budget": 0.4,
+      "top1_percent": 40.23
+    },
+    {
+      "architecture": "mobilenet_v3_small_cifar",
+      "condition": "global_taylor_one_shot_unprotected",
+      "seed": 2026,
+      "target_budget": 0.4,
+      "top1_percent": 43.27
+    },
+    {
+      "architecture": "mobilenet_v3_small_cifar",
+      "condition": "random_protection_global_l2_one_shot",
+      "seed": 2026,
+      "target_budget": 0.4,
+      "top1_percent": 42.79
+    },
+    {
+      "architecture": "mobilenet_v3_small_cifar",
+      "condition": "uniform_local_l2_one_shot",
+      "seed": 2026,
+      "target_budget": 0.4,
+      "top1_percent": 42.15
+    },
+    {
+      "architecture": "mobilenet_v3_small_cifar",
+      "condition": "global_l2_one_shot_architecture_trained_from_scratch",
+      "seed": 2027,
+      "target_budget": 0.4,
+      "top1_percent": 46.23
+    },
+    {
+      "architecture": "mobilenet_v3_small_cifar",
+      "condition": "global_l2_one_shot_protected",
+      "seed": 2027,
+      "target_budget": 0.4,
+      "top1_percent": 37.57
+    },
+    {
+      "architecture": "mobilenet_v3_small_cifar",
+      "condition": "global_l2_one_shot_unprotected",
+      "seed": 2027,
+      "target_budget": 0.4,
+      "top1_percent": 42.54
+    },
+    {
+      "architecture": "mobilenet_v3_small_cifar",
+      "condition": "global_l2_progressive_protected",
+      "seed": 2027,
+      "target_budget": 0.4,
+      "top1_percent": 31.27
+    },
+    {
+      "architecture": "mobilenet_v3_small_cifar",
+      "condition": "global_l2_progressive_unprotected",
+      "seed": 2027,
+      "target_budget": 0.4,
+      "top1_percent": 42.38
+    },
+    {
+      "architecture": "mobilenet_v3_small_cifar",
+      "condition": "global_taylor_one_shot_unprotected",
+      "seed": 2027,
+      "target_budget": 0.4,
+      "top1_percent": 42.97
+    },
+    {
+      "architecture": "mobilenet_v3_small_cifar",
+      "condition": "random_protection_global_l2_one_shot",
+      "seed": 2027,
+      "target_budget": 0.4,
+      "top1_percent": 41.36
+    },
+    {
+      "architecture": "mobilenet_v3_small_cifar",
+      "condition": "uniform_local_l2_one_shot",
+      "seed": 2027,
+      "target_budget": 0.4,
+      "top1_percent": 41.15
+    },
+    {
+      "architecture": "mobilenet_v3_small_cifar",
+      "condition": "global_l2_one_shot_architecture_trained_from_scratch",
+      "seed": 2028,
+      "target_budget": 0.4,
+      "top1_percent": 43.88
+    },
+    {
+      "architecture": "mobilenet_v3_small_cifar",
+      "condition": "global_l2_one_shot_protected",
+      "seed": 2028,
+      "target_budget": 0.4,
+      "top1_percent": 40.76
+    },
+    {
+      "architecture": "mobilenet_v3_small_cifar",
+      "condition": "global_l2_one_shot_unprotected",
+      "seed": 2028,
+      "target_budget": 0.4,
+      "top1_percent": 43.03
+    },
+    {
+      "architecture": "mobilenet_v3_small_cifar",
+      "condition": "global_l2_progressive_protected",
+      "seed": 2028,
+      "target_budget": 0.4,
+      "top1_percent": 31.4
+    },
+    {
+      "architecture": "mobilenet_v3_small_cifar",
+      "condition": "global_l2_progressive_unprotected",
+      "seed": 2028,
+      "target_budget": 0.4,
+      "top1_percent": 45.61
+    },
+    {
+      "architecture": "mobilenet_v3_small_cifar",
+      "condition": "global_taylor_one_shot_unprotected",
+      "seed": 2028,
+      "target_budget": 0.4,
+      "top1_percent": 46.58
+    },
+    {
+      "architecture": "mobilenet_v3_small_cifar",
+      "condition": "random_protection_global_l2_one_shot",
+      "seed": 2028,
+      "target_budget": 0.4,
+      "top1_percent": 43.15
+    },
+    {
+      "architecture": "mobilenet_v3_small_cifar",
+      "condition": "uniform_local_l2_one_shot",
+      "seed": 2028,
+      "target_budget": 0.4,
+      "top1_percent": 42.56
+    },
+    {
+      "architecture": "resnet34_cifar",
+      "condition": "global_l2_one_shot_architecture_trained_from_scratch",
+      "seed": 2026,
+      "target_budget": 0.4,
+      "top1_percent": 77.14
+    },
+    {
+      "architecture": "resnet34_cifar",
+      "condition": "global_l2_one_shot_protected",
+      "seed": 2026,
+      "target_budget": 0.25,
+      "top1_percent": 78.0
+    },
+    {
+      "architecture": "resnet34_cifar",
+      "condition": "global_l2_one_shot_protected",
+      "seed": 2026,
+      "target_budget": 0.4,
+      "top1_percent": 77.72
+    },
+    {
+      "architecture": "resnet34_cifar",
+      "condition": "global_l2_one_shot_unprotected",
+      "seed": 2026,
+      "target_budget": 0.25,
+      "top1_percent": 78.34
+    },
+    {
+      "architecture": "resnet34_cifar",
+      "condition": "global_l2_one_shot_unprotected",
+      "seed": 2026,
+      "target_budget": 0.4,
+      "top1_percent": 77.56
+    },
+    {
+      "architecture": "resnet34_cifar",
+      "condition": "global_l2_progressive_protected",
+      "seed": 2026,
+      "target_budget": 0.25,
+      "top1_percent": 77.1
+    },
+    {
+      "architecture": "resnet34_cifar",
+      "condition": "global_l2_progressive_protected",
+      "seed": 2026,
+      "target_budget": 0.4,
+      "top1_percent": 76.43
+    },
+    {
+      "architecture": "resnet34_cifar",
+      "condition": "global_l2_progressive_unprotected",
+      "seed": 2026,
+      "target_budget": 0.25,
+      "top1_percent": 77.44
+    },
+    {
+      "architecture": "resnet34_cifar",
+      "condition": "global_l2_progressive_unprotected",
+      "seed": 2026,
+      "target_budget": 0.4,
+      "top1_percent": 76.71
+    },
+    {
+      "architecture": "resnet34_cifar",
+      "condition": "global_taylor_one_shot_unprotected",
+      "seed": 2026,
+      "target_budget": 0.4,
+      "top1_percent": 77.73
+    },
+    {
+      "architecture": "resnet34_cifar",
+      "condition": "random_protection_global_l2_one_shot",
+      "seed": 2026,
+      "target_budget": 0.4,
+      "top1_percent": 77.79
+    },
+    {
+      "architecture": "resnet34_cifar",
+      "condition": "uniform_local_l2_one_shot",
+      "seed": 2026,
+      "target_budget": 0.4,
+      "top1_percent": 77.39
+    },
+    {
+      "architecture": "resnet34_cifar",
+      "condition": "global_l2_one_shot_architecture_trained_from_scratch",
+      "seed": 2027,
+      "target_budget": 0.4,
+      "top1_percent": 76.92
+    },
+    {
+      "architecture": "resnet34_cifar",
+      "condition": "global_l2_one_shot_protected",
+      "seed": 2027,
+      "target_budget": 0.25,
+      "top1_percent": 78.15
+    },
+    {
+      "architecture": "resnet34_cifar",
+      "condition": "global_l2_one_shot_protected",
+      "seed": 2027,
+      "target_budget": 0.4,
+      "top1_percent": 77.77
+    },
+    {
+      "architecture": "resnet34_cifar",
+      "condition": "global_l2_one_shot_unprotected",
+      "seed": 2027,
+      "target_budget": 0.25,
+      "top1_percent": 77.93
+    },
+    {
+      "architecture": "resnet34_cifar",
+      "condition": "global_l2_one_shot_unprotected",
+      "seed": 2027,
+      "target_budget": 0.4,
+      "top1_percent": 77.63
+    },
+    {
+      "architecture": "resnet34_cifar",
+      "condition": "global_l2_progressive_protected",
+      "seed": 2027,
+      "target_budget": 0.25,
+      "top1_percent": 77.7
+    },
+    {
+      "architecture": "resnet34_cifar",
+      "condition": "global_l2_progressive_protected",
+      "seed": 2027,
+      "target_budget": 0.4,
+      "top1_percent": 76.91
+    },
+    {
+      "architecture": "resnet34_cifar",
+      "condition": "global_l2_progressive_unprotected",
+      "seed": 2027,
+      "target_budget": 0.25,
+      "top1_percent": 77.54
+    },
+    {
+      "architecture": "resnet34_cifar",
+      "condition": "global_l2_progressive_unprotected",
+      "seed": 2027,
+      "target_budget": 0.4,
+      "top1_percent": 77.19
+    },
+    {
+      "architecture": "resnet34_cifar",
+      "condition": "global_taylor_one_shot_unprotected",
+      "seed": 2027,
+      "target_budget": 0.4,
+      "top1_percent": 77.38
+    },
+    {
+      "architecture": "resnet34_cifar",
+      "condition": "random_protection_global_l2_one_shot",
+      "seed": 2027,
+      "target_budget": 0.4,
+      "top1_percent": 77.64
+    },
+    {
+      "architecture": "resnet34_cifar",
+      "condition": "uniform_local_l2_one_shot",
+      "seed": 2027,
+      "target_budget": 0.4,
+      "top1_percent": 77.72
+    },
+    {
+      "architecture": "resnet34_cifar",
+      "condition": "global_l2_one_shot_architecture_trained_from_scratch",
+      "seed": 2028,
+      "target_budget": 0.4,
+      "top1_percent": 76.9
+    },
+    {
+      "architecture": "resnet34_cifar",
+      "condition": "global_l2_one_shot_protected",
+      "seed": 2028,
+      "target_budget": 0.25,
+      "top1_percent": 78.1
+    },
+    {
+      "architecture": "resnet34_cifar",
+      "condition": "global_l2_one_shot_protected",
+      "seed": 2028,
+      "target_budget": 0.4,
+      "top1_percent": 77.45
+    },
+    {
+      "architecture": "resnet34_cifar",
+      "condition": "global_l2_one_shot_unprotected",
+      "seed": 2028,
+      "target_budget": 0.25,
+      "top1_percent": 78.11
+    },
+    {
+      "architecture": "resnet34_cifar",
+      "condition": "global_l2_one_shot_unprotected",
+      "seed": 2028,
+      "target_budget": 0.4,
+      "top1_percent": 77.77
+    },
+    {
+      "architecture": "resnet34_cifar",
+      "condition": "global_l2_progressive_protected",
+      "seed": 2028,
+      "target_budget": 0.25,
+      "top1_percent": 77.52
+    },
+    {
+      "architecture": "resnet34_cifar",
+      "condition": "global_l2_progressive_protected",
+      "seed": 2028,
+      "target_budget": 0.4,
+      "top1_percent": 76.69
+    },
+    {
+      "architecture": "resnet34_cifar",
+      "condition": "global_l2_progressive_unprotected",
+      "seed": 2028,
+      "target_budget": 0.25,
+      "top1_percent": 77.53
+    },
+    {
+      "architecture": "resnet34_cifar",
+      "condition": "global_l2_progressive_unprotected",
+      "seed": 2028,
+      "target_budget": 0.4,
+      "top1_percent": 76.71
+    },
+    {
+      "architecture": "resnet34_cifar",
+      "condition": "global_taylor_one_shot_unprotected",
+      "seed": 2028,
+      "target_budget": 0.4,
+      "top1_percent": 77.36
+    },
+    {
+      "architecture": "resnet34_cifar",
+      "condition": "random_protection_global_l2_one_shot",
+      "seed": 2028,
+      "target_budget": 0.4,
+      "top1_percent": 77.51
+    },
+    {
+      "architecture": "resnet34_cifar",
+      "condition": "uniform_local_l2_one_shot",
+      "seed": 2028,
+      "target_budget": 0.4,
+      "top1_percent": 77.72
+    },
+    {
+      "architecture": "resnet34_cifar",
+      "condition": "global_l2_one_shot_architecture_trained_from_scratch",
+      "seed": 2029,
+      "target_budget": 0.4,
+      "top1_percent": 77.48
+    },
+    {
+      "architecture": "resnet34_cifar",
+      "condition": "global_l2_one_shot_protected",
+      "seed": 2029,
+      "target_budget": 0.25,
+      "top1_percent": 77.74
+    },
+    {
+      "architecture": "resnet34_cifar",
+      "condition": "global_l2_one_shot_protected",
+      "seed": 2029,
+      "target_budget": 0.4,
+      "top1_percent": 77.99
+    },
+    {
+      "architecture": "resnet34_cifar",
+      "condition": "global_l2_one_shot_unprotected",
+      "seed": 2029,
+      "target_budget": 0.25,
+      "top1_percent": 77.96
+    },
+    {
+      "architecture": "resnet34_cifar",
+      "condition": "global_l2_one_shot_unprotected",
+      "seed": 2029,
+      "target_budget": 0.4,
+      "top1_percent": 77.43
+    },
+    {
+      "architecture": "resnet34_cifar",
+      "condition": "global_l2_progressive_protected",
+      "seed": 2029,
+      "target_budget": 0.25,
+      "top1_percent": 77.26
+    },
+    {
+      "architecture": "resnet34_cifar",
+      "condition": "global_l2_progressive_protected",
+      "seed": 2029,
+      "target_budget": 0.4,
+      "top1_percent": 77.3
+    },
+    {
+      "architecture": "resnet34_cifar",
+      "condition": "global_l2_progressive_unprotected",
+      "seed": 2029,
+      "target_budget": 0.25,
+      "top1_percent": 77.61
+    },
+    {
+      "architecture": "resnet34_cifar",
+      "condition": "global_l2_progressive_unprotected",
+      "seed": 2029,
+      "target_budget": 0.4,
+      "top1_percent": 77.34
+    },
+    {
+      "architecture": "resnet34_cifar",
+      "condition": "global_taylor_one_shot_unprotected",
+      "seed": 2029,
+      "target_budget": 0.4,
+      "top1_percent": 77.92
+    },
+    {
+      "architecture": "resnet34_cifar",
+      "condition": "random_protection_global_l2_one_shot",
+      "seed": 2029,
+      "target_budget": 0.4,
+      "top1_percent": 77.35
+    },
+    {
+      "architecture": "resnet34_cifar",
+      "condition": "uniform_local_l2_one_shot",
+      "seed": 2029,
+      "target_budget": 0.4,
+      "top1_percent": 77.67
+    },
+    {
+      "architecture": "resnet34_cifar",
+      "condition": "global_l2_one_shot_architecture_trained_from_scratch",
+      "seed": 2030,
+      "target_budget": 0.4,
+      "top1_percent": 77.72
+    },
+    {
+      "architecture": "resnet34_cifar",
+      "condition": "global_l2_one_shot_protected",
+      "seed": 2030,
+      "target_budget": 0.25,
+      "top1_percent": 78.16
+    },
+    {
+      "architecture": "resnet34_cifar",
+      "condition": "global_l2_one_shot_protected",
+      "seed": 2030,
+      "target_budget": 0.4,
+      "top1_percent": 77.8
+    },
+    {
+      "architecture": "resnet34_cifar",
+      "condition": "global_l2_one_shot_unprotected",
+      "seed": 2030,
+      "target_budget": 0.25,
+      "top1_percent": 77.95
+    },
+    {
+      "architecture": "resnet34_cifar",
+      "condition": "global_l2_one_shot_unprotected",
+      "seed": 2030,
+      "target_budget": 0.4,
+      "top1_percent": 78.01
+    },
+    {
+      "architecture": "resnet34_cifar",
+      "condition": "global_l2_progressive_protected",
+      "seed": 2030,
+      "target_budget": 0.25,
+      "top1_percent": 77.56
+    },
+    {
+      "architecture": "resnet34_cifar",
+      "condition": "global_l2_progressive_protected",
+      "seed": 2030,
+      "target_budget": 0.4,
+      "top1_percent": 76.88
+    },
+    {
+      "architecture": "resnet34_cifar",
+      "condition": "global_l2_progressive_unprotected",
+      "seed": 2030,
+      "target_budget": 0.25,
+      "top1_percent": 77.78
+    },
+    {
+      "architecture": "resnet34_cifar",
+      "condition": "global_l2_progressive_unprotected",
+      "seed": 2030,
+      "target_budget": 0.4,
+      "top1_percent": 76.98
+    },
+    {
+      "architecture": "resnet34_cifar",
+      "condition": "global_taylor_one_shot_unprotected",
+      "seed": 2030,
+      "target_budget": 0.4,
+      "top1_percent": 78.06
+    },
+    {
+      "architecture": "resnet34_cifar",
+      "condition": "random_protection_global_l2_one_shot",
+      "seed": 2030,
+      "target_budget": 0.4,
+      "top1_percent": 78.23
+    },
+    {
+      "architecture": "resnet34_cifar",
+      "condition": "uniform_local_l2_one_shot",
+      "seed": 2030,
+      "target_budget": 0.4,
+      "top1_percent": 77.44
+    },
+    {
+      "architecture": "vgg16_bn_cifar",
+      "condition": "global_l2_one_shot_architecture_trained_from_scratch",
+      "seed": 2026,
+      "target_budget": 0.4,
+      "top1_percent": 73.26
+    },
+    {
+      "architecture": "vgg16_bn_cifar",
+      "condition": "global_l2_one_shot_protected",
+      "seed": 2026,
+      "target_budget": 0.25,
+      "top1_percent": 73.58
+    },
+    {
+      "architecture": "vgg16_bn_cifar",
+      "condition": "global_l2_one_shot_protected",
+      "seed": 2026,
+      "target_budget": 0.4,
+      "top1_percent": 72.95
+    },
+    {
+      "architecture": "vgg16_bn_cifar",
+      "condition": "global_l2_one_shot_unprotected",
+      "seed": 2026,
+      "target_budget": 0.25,
+      "top1_percent": 73.33
+    },
+    {
+      "architecture": "vgg16_bn_cifar",
+      "condition": "global_l2_one_shot_unprotected",
+      "seed": 2026,
+      "target_budget": 0.4,
+      "top1_percent": 73.2
+    },
+    {
+      "architecture": "vgg16_bn_cifar",
+      "condition": "global_l2_progressive_protected",
+      "seed": 2026,
+      "target_budget": 0.25,
+      "top1_percent": 73.58
+    },
+    {
+      "architecture": "vgg16_bn_cifar",
+      "condition": "global_l2_progressive_protected",
+      "seed": 2026,
+      "target_budget": 0.4,
+      "top1_percent": 72.48
+    },
+    {
+      "architecture": "vgg16_bn_cifar",
+      "condition": "global_l2_progressive_unprotected",
+      "seed": 2026,
+      "target_budget": 0.25,
+      "top1_percent": 73.45
+    },
+    {
+      "architecture": "vgg16_bn_cifar",
+      "condition": "global_l2_progressive_unprotected",
+      "seed": 2026,
+      "target_budget": 0.4,
+      "top1_percent": 73.0
+    },
+    {
+      "architecture": "vgg16_bn_cifar",
+      "condition": "global_taylor_one_shot_unprotected",
+      "seed": 2026,
+      "target_budget": 0.4,
+      "top1_percent": 72.84
+    },
+    {
+      "architecture": "vgg16_bn_cifar",
+      "condition": "random_protection_global_l2_one_shot",
+      "seed": 2026,
+      "target_budget": 0.4,
+      "top1_percent": 73.36
+    },
+    {
+      "architecture": "vgg16_bn_cifar",
+      "condition": "uniform_local_l2_one_shot",
+      "seed": 2026,
+      "target_budget": 0.4,
+      "top1_percent": 72.95
+    },
+    {
+      "architecture": "vgg16_bn_cifar",
+      "condition": "global_l2_one_shot_architecture_trained_from_scratch",
+      "seed": 2027,
+      "target_budget": 0.4,
+      "top1_percent": 73.17
+    },
+    {
+      "architecture": "vgg16_bn_cifar",
+      "condition": "global_l2_one_shot_protected",
+      "seed": 2027,
+      "target_budget": 0.25,
+      "top1_percent": 73.43
+    },
+    {
+      "architecture": "vgg16_bn_cifar",
+      "condition": "global_l2_one_shot_protected",
+      "seed": 2027,
+      "target_budget": 0.4,
+      "top1_percent": 73.37
+    },
+    {
+      "architecture": "vgg16_bn_cifar",
+      "condition": "global_l2_one_shot_unprotected",
+      "seed": 2027,
+      "target_budget": 0.25,
+      "top1_percent": 73.21
+    },
+    {
+      "architecture": "vgg16_bn_cifar",
+      "condition": "global_l2_one_shot_unprotected",
+      "seed": 2027,
+      "target_budget": 0.4,
+      "top1_percent": 73.24
+    },
+    {
+      "architecture": "vgg16_bn_cifar",
+      "condition": "global_l2_progressive_protected",
+      "seed": 2027,
+      "target_budget": 0.25,
+      "top1_percent": 73.34
+    },
+    {
+      "architecture": "vgg16_bn_cifar",
+      "condition": "global_l2_progressive_protected",
+      "seed": 2027,
+      "target_budget": 0.4,
+      "top1_percent": 73.19
+    },
+    {
+      "architecture": "vgg16_bn_cifar",
+      "condition": "global_l2_progressive_unprotected",
+      "seed": 2027,
+      "target_budget": 0.25,
+      "top1_percent": 72.85
+    },
+    {
+      "architecture": "vgg16_bn_cifar",
+      "condition": "global_l2_progressive_unprotected",
+      "seed": 2027,
+      "target_budget": 0.4,
+      "top1_percent": 72.69
+    },
+    {
+      "architecture": "vgg16_bn_cifar",
+      "condition": "global_taylor_one_shot_unprotected",
+      "seed": 2027,
+      "target_budget": 0.4,
+      "top1_percent": 73.11
+    },
+    {
+      "architecture": "vgg16_bn_cifar",
+      "condition": "random_protection_global_l2_one_shot",
+      "seed": 2027,
+      "target_budget": 0.4,
+      "top1_percent": 72.89
+    },
+    {
+      "architecture": "vgg16_bn_cifar",
+      "condition": "uniform_local_l2_one_shot",
+      "seed": 2027,
+      "target_budget": 0.4,
+      "top1_percent": 73.01
+    },
+    {
+      "architecture": "vgg16_bn_cifar",
+      "condition": "global_l2_one_shot_architecture_trained_from_scratch",
+      "seed": 2028,
+      "target_budget": 0.4,
+      "top1_percent": 73.54
+    },
+    {
+      "architecture": "vgg16_bn_cifar",
+      "condition": "global_l2_one_shot_protected",
+      "seed": 2028,
+      "target_budget": 0.25,
+      "top1_percent": 73.04
+    },
+    {
+      "architecture": "vgg16_bn_cifar",
+      "condition": "global_l2_one_shot_protected",
+      "seed": 2028,
+      "target_budget": 0.4,
+      "top1_percent": 72.91
+    },
+    {
+      "architecture": "vgg16_bn_cifar",
+      "condition": "global_l2_one_shot_unprotected",
+      "seed": 2028,
+      "target_budget": 0.25,
+      "top1_percent": 73.17
+    },
+    {
+      "architecture": "vgg16_bn_cifar",
+      "condition": "global_l2_one_shot_unprotected",
+      "seed": 2028,
+      "target_budget": 0.4,
+      "top1_percent": 72.38
+    },
+    {
+      "architecture": "vgg16_bn_cifar",
+      "condition": "global_l2_progressive_protected",
+      "seed": 2028,
+      "target_budget": 0.25,
+      "top1_percent": 72.56
+    },
+    {
+      "architecture": "vgg16_bn_cifar",
+      "condition": "global_l2_progressive_protected",
+      "seed": 2028,
+      "target_budget": 0.4,
+      "top1_percent": 72.29
+    },
+    {
+      "architecture": "vgg16_bn_cifar",
+      "condition": "global_l2_progressive_unprotected",
+      "seed": 2028,
+      "target_budget": 0.25,
+      "top1_percent": 72.99
+    },
+    {
+      "architecture": "vgg16_bn_cifar",
+      "condition": "global_l2_progressive_unprotected",
+      "seed": 2028,
+      "target_budget": 0.4,
+      "top1_percent": 71.93
+    },
+    {
+      "architecture": "vgg16_bn_cifar",
+      "condition": "global_taylor_one_shot_unprotected",
+      "seed": 2028,
+      "target_budget": 0.4,
+      "top1_percent": 72.25
+    },
+    {
+      "architecture": "vgg16_bn_cifar",
+      "condition": "random_protection_global_l2_one_shot",
+      "seed": 2028,
+      "target_budget": 0.4,
+      "top1_percent": 72.18
+    },
+    {
+      "architecture": "vgg16_bn_cifar",
+      "condition": "uniform_local_l2_one_shot",
+      "seed": 2028,
+      "target_budget": 0.4,
+      "top1_percent": 72.54
+    },
+    {
+      "architecture": "vgg16_bn_cifar",
+      "condition": "global_l2_one_shot_architecture_trained_from_scratch",
+      "seed": 2029,
+      "target_budget": 0.4,
+      "top1_percent": 73.06
+    },
+    {
+      "architecture": "vgg16_bn_cifar",
+      "condition": "global_l2_one_shot_protected",
+      "seed": 2029,
+      "target_budget": 0.25,
+      "top1_percent": 73.11
+    },
+    {
+      "architecture": "vgg16_bn_cifar",
+      "condition": "global_l2_one_shot_protected",
+      "seed": 2029,
+      "target_budget": 0.4,
+      "top1_percent": 72.96
+    },
+    {
+      "architecture": "vgg16_bn_cifar",
+      "condition": "global_l2_one_shot_unprotected",
+      "seed": 2029,
+      "target_budget": 0.25,
+      "top1_percent": 73.26
+    },
+    {
+      "architecture": "vgg16_bn_cifar",
+      "condition": "global_l2_one_shot_unprotected",
+      "seed": 2029,
+      "target_budget": 0.4,
+      "top1_percent": 73.01
+    },
+    {
+      "architecture": "vgg16_bn_cifar",
+      "condition": "global_l2_progressive_protected",
+      "seed": 2029,
+      "target_budget": 0.25,
+      "top1_percent": 73.41
+    },
+    {
+      "architecture": "vgg16_bn_cifar",
+      "condition": "global_l2_progressive_protected",
+      "seed": 2029,
+      "target_budget": 0.4,
+      "top1_percent": 72.28
+    },
+    {
+      "architecture": "vgg16_bn_cifar",
+      "condition": "global_l2_progressive_unprotected",
+      "seed": 2029,
+      "target_budget": 0.25,
+      "top1_percent": 73.27
+    },
+    {
+      "architecture": "vgg16_bn_cifar",
+      "condition": "global_l2_progressive_unprotected",
+      "seed": 2029,
+      "target_budget": 0.4,
+      "top1_percent": 72.44
+    },
+    {
+      "architecture": "vgg16_bn_cifar",
+      "condition": "global_taylor_one_shot_unprotected",
+      "seed": 2029,
+      "target_budget": 0.4,
+      "top1_percent": 72.76
+    },
+    {
+      "architecture": "vgg16_bn_cifar",
+      "condition": "random_protection_global_l2_one_shot",
+      "seed": 2029,
+      "target_budget": 0.4,
+      "top1_percent": 72.96
+    },
+    {
+      "architecture": "vgg16_bn_cifar",
+      "condition": "uniform_local_l2_one_shot",
+      "seed": 2029,
+      "target_budget": 0.4,
+      "top1_percent": 72.9
+    },
+    {
+      "architecture": "vgg16_bn_cifar",
+      "condition": "global_l2_one_shot_architecture_trained_from_scratch",
+      "seed": 2030,
+      "target_budget": 0.4,
+      "top1_percent": 73.08
+    },
+    {
+      "architecture": "vgg16_bn_cifar",
+      "condition": "global_l2_one_shot_protected",
+      "seed": 2030,
+      "target_budget": 0.25,
+      "top1_percent": 73.35
+    },
+    {
+      "architecture": "vgg16_bn_cifar",
+      "condition": "global_l2_one_shot_protected",
+      "seed": 2030,
+      "target_budget": 0.4,
+      "top1_percent": 72.7
+    },
+    {
+      "architecture": "vgg16_bn_cifar",
+      "condition": "global_l2_one_shot_unprotected",
+      "seed": 2030,
+      "target_budget": 0.25,
+      "top1_percent": 73.54
+    },
+    {
+      "architecture": "vgg16_bn_cifar",
+      "condition": "global_l2_one_shot_unprotected",
+      "seed": 2030,
+      "target_budget": 0.4,
+      "top1_percent": 73.27
+    },
+    {
+      "architecture": "vgg16_bn_cifar",
+      "condition": "global_l2_progressive_protected",
+      "seed": 2030,
+      "target_budget": 0.25,
+      "top1_percent": 73.2
+    },
+    {
+      "architecture": "vgg16_bn_cifar",
+      "condition": "global_l2_progressive_protected",
+      "seed": 2030,
+      "target_budget": 0.4,
+      "top1_percent": 72.54
+    },
+    {
+      "architecture": "vgg16_bn_cifar",
+      "condition": "global_l2_progressive_unprotected",
+      "seed": 2030,
+      "target_budget": 0.25,
+      "top1_percent": 73.45
+    },
+    {
+      "architecture": "vgg16_bn_cifar",
+      "condition": "global_l2_progressive_unprotected",
+      "seed": 2030,
+      "target_budget": 0.4,
+      "top1_percent": 72.89
+    },
+    {
+      "architecture": "vgg16_bn_cifar",
+      "condition": "global_taylor_one_shot_unprotected",
+      "seed": 2030,
+      "target_budget": 0.4,
+      "top1_percent": 73.01
+    },
+    {
+      "architecture": "vgg16_bn_cifar",
+      "condition": "random_protection_global_l2_one_shot",
+      "seed": 2030,
+      "target_budget": 0.4,
+      "top1_percent": 72.7
+    },
+    {
+      "architecture": "vgg16_bn_cifar",
+      "condition": "uniform_local_l2_one_shot",
+      "seed": 2030,
+      "target_budget": 0.4,
+      "top1_percent": 72.78
+    }
+  ],
+  "schema_version": "1.0",
+  "source": "results/holdout/kernel/output20/holdout_release.json",
+  "source_note": "sealed_test_sha256=e56991ebb2e14779bba1a65e5812b1e82068a5656b43267ab320dfeac5ff82bc"
+}

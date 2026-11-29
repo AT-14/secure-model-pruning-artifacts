@@ -1,0 +1,20 @@
+{
+  "batch_1": {
+    "favorable_latency_pairs": 161,
+    "median_latency_ratio": 0.971,
+    "median_macs_reduction_percent": 40.0,
+    "median_peak_allocated_memory_ratio": 0.857,
+    "median_state_dict_bytes_ratio": 0.658,
+    "median_throughput_ratio": 1.03
+  },
+  "batch_32": {
+    "favorable_latency_pairs": 59,
+    "median_latency_ratio": 0.983,
+    "median_macs_reduction_percent": 40.0,
+    "median_peak_allocated_memory_ratio": 0.835,
+    "median_state_dict_bytes_ratio": 0.612,
+    "median_throughput_ratio": 1.017
+  },
+  "pair_count": 288,
+  "pearson_r_macs_vs_latency_ratio": -0.069
+}

@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use this study or its artifacts, please cite both the paper and the artifact repository."
+title: "Secure Model Pruning with Deterministic Training for Hardware-Efficient AI"
+authors:
+  - family-names: "Abu Zaid"
+    given-names: "Abdallah"
+    orcid: "https://orcid.org/0009-0000-2281-9736"
+  - family-names: "Masud"
+    given-names: "Mohammad"
+    orcid: "https://orcid.org/0000-0002-5274-5982"
+affiliations:
+  - "United Arab Emirates University, Al Ain, UAE"
+year: 2026
+license: "MIT"
+repository-code: "https://github.com/AT-14/structured-pruning-paper"
+abstract: >-
+  A factorial study of structured channel pruning on CIFAR-100 across
+  VGG16-BN, ResNet34, and MobileNetV3-Small: 13 experimental units, 170
+  deterministically trained models, and one blind sealed-test evaluation.
+  Pruning with a uniform recovery budget retains at least 96 percent of dense
+  accuracy at the 40 percent compression target on the two larger
+  architectures; protection shows no advantage at matched budgets and is
+  harmful on the smallest architecture; analytic MAC reduction does not
+  predict measured latency.
+keywords:
+  - deterministic training
+  - model pruning
+  - hardware efficiency
+  - reproducibility
+  - CIFAR-100
+# DOI is assigned upon archival (Zenodo) — update after the first release:
+doi: ""
+version: "1.0.0"
+date-released: "2026-11-29"
