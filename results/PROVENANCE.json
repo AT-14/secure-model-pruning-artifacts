@@ -14,7 +14,7 @@
       "origin": "derived: pruning rows of the sealed release keyed for plotting"
     },
     "results/sealed_test_summary.json": {
-      "sha256": "a4d18ed2bce3c9ea1961b91471a00b830e9890a36938d1742b267bd14be6e16f",
+      "sha256": "a1f49a06ef97144b692a3147940b1fc3e80e8c4a0d54eec53f1e6c8607011570",
       "origin": "derived by notebooks/01: per-tier accuracy means"
     },
     "results/hardware_efficiency.json": {
@@ -30,31 +30,31 @@
       "origin": "early standalone timing harness on the same GPU"
     },
     "paper/manuscript.pdf": {
-      "sha256": "ebab4d789a6fa050f15609243673785c96d082aee2bfa5e973c531b9b259f990",
+      "sha256": "1dce2567946063a8fa0cc1ceaf433b34d77009147f0d916c210cda0e7010056f",
       "origin": "compiled manuscript (Neurocomputing format)"
     },
     "paper/manuscript.tex": {
-      "sha256": "76f715d6dd175df604ec423c4b2cfa1188eb63873cfce6ccae7871fa7b7a0e02",
+      "sha256": "e121a3ed2d09e90bd7cb02aa87b73bb141e44bd99837d33c5a1703ef9ac04a44",
       "origin": "manuscript LaTeX source (Neurocomputing format)"
     },
     "paper/highlights.txt": {
-      "sha256": "0a9d4e77b0c1e99583250625f031d0d9e232795743f0ab527dc595d0c98f5605",
+      "sha256": "af8b70e297b137ee4cfc05e6d9c051b6dad50ef322692c235d1eef01c9e0b3cd",
       "origin": "highlights list (3-5 bullets, <=85 characters each)"
     },
     "figures/pareto_accuracy_macs.png": {
-      "sha256": "7ded91bb2fd4cb36bde024e1bc01d248f15dc7bc0a28d490249a8859f42d1208",
+      "sha256": "85a9e137101dc18e9b58cd9c2689ed6d8fc938e6115b37c997f8f3fc3bbaf57e",
       "origin": "generated from the 13 technical reports plus the sealed-test release"
     },
     "figures/seed_consistency.png": {
-      "sha256": "b8aa9a4c9416ba773945759aa652fd86214c7f62e5c451ea9fb1eed0ae00c648",
+      "sha256": "5246ebc677bf028eeb226dfa4c2463da2bda2b61ec4350468ffc60fce29146a1",
       "origin": "generated from the same sources (per-architecture seed spread)"
     },
     "figures/achieved_vs_requested_budget.png": {
-      "sha256": "78159a8945b2face7641d5289cc235faa60654a9c0180caf6a9a4eb84dd2c2e9",
+      "sha256": "5a41839a3250c5f4af95c778a92a41415faf4cf4095744d2f2a9095637219280",
       "origin": "generated from the 13 technical reports (budget fidelity)"
     },
     "figures/sealed_accuracy_summary.png": {
-      "sha256": "5b344511f890067ff2e5d49a624b071c803a12701585424424937e68f11e2f5d",
+      "sha256": "09520d3a883e4ac5ddcdaedc9c1710fc9d47361abfa9ea5380f57a793c08537a",
       "origin": "derived by notebooks/01"
     },
     "figures/latency_vs_macs_scatter.png": {
@@ -70,11 +70,11 @@
       "origin": "the aggregate-only evaluator applied to the released rows"
     },
     "reproduce.py": {
-      "sha256": "14a0affa8c1fb1c7a24ed21051aa2cdca0065724937ec7085b26a1f5dfb406ef",
+      "sha256": "3fef5355c60ffb02060b09b7b7ba5c20464957698adfa692d26aa062259b7cf8",
       "origin": "one-command re-derivation of the paper's headline numbers"
     },
     "CITATION.cff": {
-      "sha256": "cc508aed48aa0b218f73d9181129f67f1bd41c303c31e414064fdf5d01884cab",
+      "sha256": "109139f4af14c65bbc33b2ddc90c39d178db29e23bb913b56ddb2baacfaf0c38",
       "origin": "citation metadata"
     },
     "results/technical_reports/mobilenet_v3_small_cifar_seed_2026.json": {
@@ -90,8 +90,8 @@
       "origin": "per-unit technical report (one per architecture-seed unit)"
     },
     "results/technical_reports/resnet34_cifar_seed_2026.json": {
-      "sha256": "cbf06578c45dc62d6cc2ab378cf505319a6240917c6024cc24af9a77045b9a5f",
-      "origin": "per-unit technical report (one per architecture-seed unit)"
+      "sha256": "3695c7a5e5f0e7cfc6dceaf9632bbc25103fbd8b555f7575c7337d8cbc13eebe",
+      "origin": "per-unit technical report (close-out status label normalized; measurements unchanged)"
     },
     "results/technical_reports/resnet34_cifar_seed_2027.json": {
       "sha256": "029c5cbbff8fbaf76c34340dcf8fe003957315fd49ed3426e1415450fd119c72",

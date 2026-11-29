@@ -5,8 +5,8 @@
 One question drove this study: *when everything else is controlled, which
 ingredients of a structured-pruning recipe actually matter?* We ran the full
 factorial experiment — 13 units, **170 deterministically trained models**,
-budgets matched within 0.66 pp — and evaluated **every checkpoint exactly
-once, blind**, against a withheld 10,000-image test set.
+budgets matched within 0.66 pp — and evaluated **each logical job's checkpoint
+exactly once, blind**, against a withheld 10,000-image test set.
 
 ## Headline results (sealed test)
 
@@ -21,9 +21,9 @@ once, blind**, against a withheld 10,000-image test set.
 - **Protection shows no advantage** at matched budgets on the larger
   architectures (−0.15 to +0.02 pp) and **harms the smallest** (−3.2 to
   −11.2 pp at 40%). Reported as an honest, descriptive negative outcome.
-- **MAC reduction does not predict wall-clock latency** (median latency ratio
-  0.97–0.98; Pearson r = −0.07), while checkpoint size drops reliably to
-  0.61–0.66 of dense.
+- **MAC reduction is weakly correlated with wall-clock latency** (median
+  latency ratio 0.97–0.98; Pearson r = −0.07), while checkpoint size drops
+  reliably to 0.61–0.66 of dense.
 
 ## Verify in one command
 
@@ -31,9 +31,9 @@ once, blind**, against a withheld 10,000-image test set.
 python reproduce.py
 ```
 
-This recomputes every headline number above directly from `results/` and
-prints PASS/FAIL per claim (currently 15/15). No GPU, no training — the
-shipped artifacts are the inputs.
+This recomputes the 15 checked study-count, dense/tier-mean, and hardware
+statistics directly from `results/` and prints PASS/FAIL per check (currently
+15/15). No GPU, no training — the shipped artifacts are the inputs.
 
 For the derivation step by step, run the notebooks:
 
@@ -47,12 +47,12 @@ jupyter notebook notebooks/02_hardware_measurements.ipynb     # hardware medians
 
 | Paper claim | Shipped artifact | Verified by |
 |---|---|---|
-| 13 units / 170 jobs, all audited and eligible | `results/experiment_registry.json` | `reproduce.py` |
-| Per-unit condition results, budget fidelity | `results/technical_reports/<architecture>_<seed>.json` | tables in `paper/` |
+| 13 audited units / 170 logical jobs | `results/experiment_registry.json` | `reproduce.py` |
+| Per-unit condition results, budget fidelity | `results/technical_reports/<architecture>_seed_<seed>.json` | tables in `paper/` |
 | Sealed-test accuracies (170 rows) | `results/sealed_test_release.json` | `reproduce.py` + notebook 01 |
-| Per-tier means (dense/25/40) | `results/sealed_test_summary.json` | `reproduce.py` + notebook 01 |
+| Per-tier means (dense/recovery/25/40) | `results/sealed_test_summary.json` | `reproduce.py` + notebook 01 |
 | Hardware medians, ratios, r | `results/hardware_efficiency.json` | `reproduce.py` + notebook 02 |
-| SHA-256 of every shipped file | `results/PROVENANCE.json` | re-hash any file |
+| SHA-256 integrity anchors for the core artifacts | `results/PROVENANCE.json` | re-hash any listed file |
 
 ## Repository layout
 
@@ -77,8 +77,7 @@ once for the single sealed evaluation whose release is shipped in
 
 ## Citation
 
-Cite the paper and this artifact set via `CITATION.cff` (BibTeX snippet
-included there).
+Cite the paper and this artifact set via `CITATION.cff`.
 
 ## License
 

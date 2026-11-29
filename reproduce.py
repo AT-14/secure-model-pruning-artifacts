@@ -1,5 +1,5 @@
-"""One-command reproduction entry point: recompute every headline number in the
-paper from the shipped artifacts and check it against the stated values."""
+"""Recompute the 15 checked study-count, accuracy-mean, and hardware
+statistics from the shipped artifacts and compare them with the stated values."""
 import json
 import statistics
 import sys

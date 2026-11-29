@@ -2,11 +2,11 @@
 
 ## What you can do from this repository alone
 
-**Recompute the paper's summaries from the shipped artifacts** (recommended
-first step):
+**Recompute the shipped accuracy and hardware summaries** (recommended first
+step):
 
 ```bash
-pip install matplotlib
+pip install matplotlib jupyter
 jupyter execute notebooks/01_sealed_results_overview.ipynb   # or run interactively
 jupyter execute notebooks/02_hardware_measurements.ipynb
 ```
@@ -15,9 +15,10 @@ Notebook 01 rebuilds `results/sealed_test_summary.json` and
 `figures/sealed_accuracy_summary.png` from `results/sealed_test_release.json`.
 Notebook 02 rebuilds `results/hardware_efficiency_summary.json` and
 `figures/latency_vs_macs_scatter.png` from `results/hardware_efficiency.json`.
-Both write new derived files and do not modify the shipped artifacts.
+Both overwrite only these derived outputs; their source artifacts remain
+unchanged.
 
-**Read the per-unit results.** `results/technical_reports/<architecture>__<seed>.json`
+**Read the per-unit results.** `results/technical_reports/<architecture>_seed_<seed>.json`
 contains each unit's condition rows (technical pass flags, achieved budgets,
 structural checks) — the tables in the paper are direct views of these.
 
@@ -27,16 +28,19 @@ calibration error, per-class accuracies), each bound to its checkpoint digest,
 with the withheld test set's digest in the document header.
 
 **Verify integrity of the shipped files.** `results/PROVENANCE.json` lists the
-SHA-256 of every shipped artifact and, in plain language, which measurement
-produced each one.
+SHA-256 of each hashed core artifact and, in plain language, which measurement
+produced it.
 
-## What needs the full environment (code/service)
+## Inspection-only execution sources
 
-- Re-training runs require the pinned environment (see `code/requirements.txt`)
-  and a CUDA GPU; `code/pilot.py` is the training/pruning driver and
-  `code/aggregate_evaluator.py` the aggregate-sealing evaluator. These modules
-  are provided for inspection and re-execution on your own hardware; the exact
-  run configuration they consumed is described in `docs/methodology.md`.
+`code/pilot.py` and `code/aggregate_evaluator.py` are byte-preserved source
+snapshots supplied for inspection. Their historical helper imports, run
+configuration, protocol locks, and hardware drivers belong to the private
+evidence set and are not included in this curated repository; these files are
+therefore not standalone re-execution entry points. The public reproduction
+scope is the artifact verification and summary recomputation described above.
+The complete execution configuration and helper files are available from the
+corresponding author on request.
 
 ## Honesty notes (also stated in the paper)
 

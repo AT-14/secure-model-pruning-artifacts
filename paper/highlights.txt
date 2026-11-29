@@ -3,5 +3,5 @@ Highlights
 - Factorial study isolates protection, schedule, ranking and inheritance in pruning
 - 170 deterministically trained models; budgets matched within 0.66 points
 - Single blind evaluation of all checkpoints on a withheld 10,000-image test
-- Pruning with recovery training retains 96% of dense accuracy at 40% cut
+- Larger models retain at least 96% of dense accuracy at 40% MAC reduction
 - Protection shows no advantage at matched budgets and harms the smallest model

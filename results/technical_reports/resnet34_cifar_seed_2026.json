@@ -5800,7 +5800,7 @@
   "execution_status": "completed",
   "gate": 5,
   "outcomes_blinded": true,
-  "overall_status": "in_progress",
+  "overall_status": "completed_eligible",
   "pass": true,
   "recovery_plan_sha256": "6834eacce68f686d3d2fed0fb0cbbdd50eb70d5179a95d311f02dd8dacdbd127",
   "run_type": "scientific_training",

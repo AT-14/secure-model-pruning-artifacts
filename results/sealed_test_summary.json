@@ -6,10 +6,16 @@
     "n": 24
   },
   "mobilenet_v3_small_cifar__dense": {
-    "max": 46.52,
-    "mean_top1_percent": 45.67,
+    "max": 46.34,
+    "mean_top1_percent": 45.48,
     "min": 43.83,
-    "n": 6
+    "n": 3
+  },
+  "mobilenet_v3_small_cifar__dense_recovery": {
+    "max": 46.52,
+    "mean_top1_percent": 45.86,
+    "min": 44.6,
+    "n": 3
   },
   "resnet34_cifar__25pct_target": {
     "max": 78.34,
@@ -25,9 +31,15 @@
   },
   "resnet34_cifar__dense": {
     "max": 78.86,
-    "mean_top1_percent": 78.48,
+    "mean_top1_percent": 78.67,
+    "min": 78.45,
+    "n": 5
+  },
+  "resnet34_cifar__dense_recovery": {
+    "max": 78.53,
+    "mean_top1_percent": 78.29,
     "min": 78.02,
-    "n": 10
+    "n": 5
   },
   "vgg16_bn_cifar__25pct_target": {
     "max": 73.58,
@@ -43,8 +55,14 @@
   },
   "vgg16_bn_cifar__dense": {
     "max": 74.58,
-    "mean_top1_percent": 73.72,
+    "mean_top1_percent": 73.81,
+    "min": 73.23,
+    "n": 5
+  },
+  "vgg16_bn_cifar__dense_recovery": {
+    "max": 74.19,
+    "mean_top1_percent": 73.63,
     "min": 72.99,
-    "n": 10
+    "n": 5
   }
 }

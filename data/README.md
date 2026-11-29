@@ -20,7 +20,7 @@ by its authors for research use).
 - The sealed test's identity travels as a digest inside
   `results/sealed_test_release.json` (`sealed_test_sha256`), so the single
   evaluation on record is tied to the exact withheld file.
-- Normalization constants (channel mean/std from the training split only) are
-  recorded in the release and in `docs/methodology.md`.
+- The deterministic split and training-only normalization procedures are
+  described in `paper/manuscript.tex` (Architectures and Dataset).
 
-No human/animal data, no personally identifying data.
+No new human-subject or animal data were collected for this study.

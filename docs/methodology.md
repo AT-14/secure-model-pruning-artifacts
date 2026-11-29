@@ -28,7 +28,7 @@ implementation, then apply the same 30-epoch recovery retraining.
    {one-shot, progressive four-stage schedule} × {protection on/off}.
    Protection = the 25% of convolution layers whose damage (measured by a
    10%-probe test cut against a fixed 1,024-image calibration set) is largest —
-   — get shielded from the pruning score at the same fixed target.
+   get shielded from the pruning score at the same fixed target.
 2. **Ranking-alternative axes (40% only):** Taylor importance, random
    protection (the shield list chosen at random — a control), and a uniform
    local-L2 variant.
