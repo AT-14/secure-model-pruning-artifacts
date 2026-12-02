@@ -1,7 +1,7 @@
 Highlights
 
-- Factorial study isolates protection, schedule, ranking and inheritance in pruning
-- 170 logical jobs; budgets matched within 0.66 points
-- Single blind evaluation of all checkpoints on a withheld 10,000-image test
-- Larger models retain at least 96% of dense accuracy at 40% MAC reduction
-- MobileNet protection effects varied by schedule across three exploratory seeds
+- One-shot pruning met the strict accuracy tier at 40% on VGG16-BN and ResNet34
+- Progressive pruning met the relaxed tier on both architectures at 40%
+- Protection effects on MobileNetV3-Small varied across pruning schedules
+- The pooled batch-1 latency ratio was 0.971 on the NVIDIA T4
+- No valid batch-128 measurements were available for the throughput endpoint

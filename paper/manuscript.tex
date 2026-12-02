@@ -12,7 +12,7 @@
 \modulolinenumbers[5]
 
 \journal{Neurocomputing}
-\graphicspath{{../figures/}}
+\graphicspath{{./}{../figures/}}
 
 \begin{document}
 
@@ -55,9 +55,8 @@ deterministic training \sep model pruning \sep hardware efficiency \sep reproduc
 \section{Introduction}
 \label{sec:introduction}
 
-Deploying convolutional networks under tight memory, latency, and storage budgets
-is now routine, and structured pruning is the most common way to obtain a
-compressed model whose layers still map efficiently onto dense hardware. The
+Structured pruning removes channels or filters while retaining dense operators
+that can execute on standard accelerators. The
 literature supplies many importance criteria~\cite{molchanov2019_importance,
 liu2021_group_fisher, chin2020_legr, lian2024_cross_layer, fang2023_depgraph,
 fang2024_isomorphic} and strong evidence that retraining after pruning recovers
@@ -110,10 +109,9 @@ exploratory controls, so both the protection and the schedule effect are
 estimated at the same budget.
 \item A sensitivity-based protection rule derived from a frozen calibration
 subset, together with a matched random-protection control that protects the same
-number of eligible roots at as close a baseline MAC contribution as the legal
-dependency groups allow. This separates a genuine sensitivity effect from a
-mere capacity effect.
-\item Paired hardware characterization on a NVIDIA T4, reporting validity-gated
+number of eligible roots at the closest baseline root-MAC contribution among the candidate sets examined.
+This control helps distinguish sensitivity ranking from the capacity retained by exclusion.
+\item Paired hardware characterization on an NVIDIA T4, reporting validity-gated
 latency, throughput, memory, parameters, and serialized size for the measured
 checkpoints inside randomized, session-paired hardware blocks, rather than
 inferring runtime behavior from MACs.
@@ -210,7 +208,7 @@ trade-offs, not to establish a single winning method.
 \section{Methodology}
 \label{sec:method}
 
-All procedures below are fixed by a protocol frozen on 2026-09-19 (v1.0) and
+The experimental design follows a protocol frozen on 2026-09-19 (v1.0) and
 extended by fourteen dated amendments (effective v1.14); amendments 001--013
 were effective before any comparative outcome was
 inspected, and amendment 014 (2026-11-07) documents how run records were collected, how summaries handled missing
@@ -245,8 +243,9 @@ additionally exclude their frozen protected roots. Global conditions rank all
 eligible roots with a group importance score, whereas the uniform-local control
 applies one nominal ratio to every eligible root. Group $L_2$ importance uses the
 mean-reduced $L_2$ group magnitude with mean normalization; the Taylor control
-uses mean-reduced group Taylor scores. Channel-score ties resolve to the lower
-channel index.
+uses mean-reduced group Taylor scores. Within each group selected by the
+pruner, the driver orders candidate channel indices by score and then by index
+before enforcing the per-root channel cap.
 
 Budget matching searches for the nominal ratio that achieves a target MAC
 reduction, and never consults validation or test outcomes. The search performs 12
@@ -280,25 +279,26 @@ Protection is estimated on a frozen 1{,}024-example calibration subset drawn onl
 from the training partition. Each eligible root is tested on an independent deep
 copy of the hashed baseline: a local 10\% nominal prune is attempted with the
 same rounding and local group $L_2$ criterion, with only the probe root eligible
-and every other root ignored. Roots from which no channel can legally be removed
-are recorded as unscored and cannot be protected. The mean cross-entropy
+and every other root ignored. Roots whose local probe leaves the channel vector unchanged
+receive no sensitivity score and cannot enter the sensitivity-selected set. The mean cross-entropy
 increase is measured in evaluation mode, and the ceiling of 25\% of successfully
 scored roots with the greatest loss increase are protected, with ties broken by
 lexical root name. Calibration never updates batch-normalization statistics, and
 the baseline hash is verified unchanged after all probes.
 
-Because protection changes how many parameters survive, the random-protection
-control protects the same number of eligible roots while matching the protected
-baseline MAC contribution as closely as the legal dependency groups permit. For
-each seed, unique candidate root sets are drawn from a recorded random-control
-seed, with every set enumerated when fewer than 1{,}000 exist; the retained set
-minimizes the absolute protected-MAC difference from the sensitivity set, then
-lexical root-list order. The draw cannot be resampled based on outcomes.
+The matched-random control draws from all convolution roots with measured
+baseline MAC contributions. Its set size equals the number of sensitivity-selected
+roots. The driver enumerates every possible set when there are at most 1,000;
+otherwise it samples 1,000 distinct sets using the unit seed. Among those candidates
+it chooses the set whose summed direct baseline root MACs are closest to the
+sensitivity-selected sum, breaking ties by lexical root names. A selected set can
+coincide with the sensitivity-selected set. Matching these direct MAC sums
+does not guarantee identical parameter counts or dependency-induced changes.
 
 \subsection{Architectures and Dataset}
 \label{sec:method:data}
 
-The study uses CIFAR-100. The custodian supplied only the official 50{,}000-example
+The study uses CIFAR-100~\cite{krizhevsky2009cifar}. The custodian supplied only the official 50{,}000-example
 training partition to development; it is split once into 45{,}000 training and
 5{,}000 validation examples by a deterministic stratified split (seed 12026), and
 the 1{,}024-example calibration subset is selected from the training partition
@@ -308,12 +308,14 @@ frozen. No pre-trained weights are used. The official 10{,}000-example test
 partition is sealed and was never accessed during development, in isolation from
 the development workspace.
 
-Confirmatory architectures are CIFAR-adapted VGG16-BN and ResNet34; MobileNetV3-Small
+The confirmatory models are CIFAR-adapted VGG16-BN~\cite{simonyan2015vgg}
+and ResNet34~\cite{he2016resnet}. MobileNetV3-Small~\cite{howard2019mobile}
 is exploratory. VGG16-BN uses a timm constructor with the pre-logits projection
 replaced by identity and a 100-way linear head; ResNet34 uses a $3\times3$,
 stride-1, bias-free stem with no max-pool and a 100-way linear classifier;
-MobileNetV3-Small uses the torchvision constructor without further adaptation.
-All models have 100 outputs.
+MobileNetV3-Small uses the torchvision constructor with a 100-class head.
+In all three models the driver replaces adaptive $1\times1$ average-pooling
+modules with explicit spatial means for deterministic execution.
 
 \section{Experimental Setup}
 \label{sec:setup}
@@ -341,7 +343,7 @@ hardware measurement blocks.
 
 Dense training runs 160 epochs with batch size 128, SGD at learning rate 0.1,
 momentum 0.9, and weight decay $5\times10^{-4}$, with a single cosine decay to
-zero. Augmentation is a random $32\times32$ crop with four-pixel padding and a
+zero. Augmentation is a random $32\times32$ crop with four-pixel reflection padding and a
 horizontal flip. The checkpoint with the highest validation top-1 is retained,
 and the earliest epoch wins an exact tie. Every dense and pruned recovery branch
 runs 30 epochs with SGD at learning rate 0.01 and the same momentum and weight
@@ -449,20 +451,17 @@ technical reports, which are kept accuracy-free by design.
 \label{sec:results:accuracy}
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=0.8\columnwidth]{../figures/pareto_accuracy_macs.png}
-\caption{Sealed-test top-1 accuracy versus achieved MACs reduction for all 144
-pruning conditions (13 units; each point is one trained checkpoint evaluated
-once against the sealed test). All 144 values are traceable to the sealed-test
-release, keyed to the technical reports by condition, target, and unit
-identity. The technical-failure category has zero observations.}
+\includegraphics[width=\columnwidth]{pareto_accuracy_macs.pdf}
+\caption{Sealed-test top-1 accuracy versus achieved MAC reduction. Each marker
+represents one of 144 pruning jobs across 13 architecture--seed units. All jobs
+passed the technical gate. Markers overlap where budgets and accuracies coincide.}
 \label{fig:pareto}
 \end{figure}
 
 Table~\ref{tab:units} and Table~\ref{tab:budget} establish that realized
 compression matched every registered target within 0.66 percentage points, so
 every accuracy comparison below is made at a matched realized budget. The
-dense baselines on the sealed set average 73.81\% for VGG16-BN, 78.67\% for
-ResNet34, and 45.48\% for MobileNetV3-Small.
+primary quality comparison pairs each pruning job with its dense recovery control.
 
 \emph{Primary comparison.} Against seed-matched dense recovery controls
 (73.63\% VGG16-BN and 78.29\% ResNet34), mean losses across the four core
@@ -476,7 +475,9 @@ The remaining larger-architecture cells met the strict tier.
 
 \input{accuracy_tiers}
 
-On the secondary comparison with the original dense checkpoint, mean losses were
+The original dense checkpoints averaged 73.81\% (VGG16-BN), 78.67\% (ResNet34),
+and 45.48\% (MobileNetV3-Small). On this secondary comparison, VGG16-BN and
+ResNet34 mean losses were
 0.56 and 0.89 points at 25\%, and 0.96 and 1.23 points at 40\%, respectively.
 Condition means at each target differed by less than one percentage point
 (0.10--0.67 for VGG16-BN and 0.63--0.90 for ResNet34). The largest primary
@@ -520,13 +521,11 @@ These two within-seed contrasts are zero by construction of the realized artifac
 \subsection{Seed Consistency}\label{sec:results:seeds}
 \begin{figure*}[htbp]
 \centering
-\includegraphics[width=\textwidth]{../figures/seed_consistency.png}
+\includegraphics[width=\textwidth]{seed_consistency.pdf}
 \caption{Seed-to-seed spread (maximum minus minimum) of sealed-test top-1
-accuracy for all 32 architecture--condition--target cells. Condition codes:
-1S = one-shot; P/U = protected/unprotected; Prog = progressive; Rand-P = random
-protection; Local-$L_2$ = uniform local $L_2$. The four core $L_2$ conditions have 25\%
-and 40\% targets, while the other conditions have only the 40\% target.
-VGG16-BN and ResNet34 use five seeds; MobileNetV3-Small uses three.}
+accuracy for the 32 registered architecture--condition--target cells. U and P
+denote unprotected and sensitivity-protected roots. Marker shape identifies
+the MAC target. VGG16-BN and ResNet34 use five seeds and MobileNetV3-Small uses three.}
 \label{fig:seed}
 \end{figure*}
 
@@ -572,17 +571,15 @@ and were excluded from endpoint and tier calculations.
 \section{Discussion}
 \label{sec:discussion}
 \subsection{What the Sealed Outcomes Do and Do Not Show}
-The sealed-test release supports a descriptive reading. At matched realized
-budgets and under the shared recovery regime, the mechanisms under study
-(sensitivity ranking, protection vs.\ none, one-shot vs.\ progressive, dense
-inheritance vs.\ training from scratch) change sealed accuracy by less than one percentage
-point on VGG16-BN and ResNet34. Within these two architectures, the
-registered conditions produce similar mean outcomes, and none shows a
-descriptive advantage that supports a method ranking. On the smaller
-architecture at the 40\% target, the picture reverses to heterogeneity:
-protection produced the two largest drops in the matrix. With three exploratory seeds, the MobileNet ranking remains uncertain. The design also has no
-pruned/no-recovery arm, so it does not estimate a separate causal effect of
-recovery training.
+At each target, the range of condition-mean accuracy was below one percentage
+point on both larger architectures. Nevertheless, the registered thresholds
+distinguish schedules at 40\%: both one-shot core conditions met the strict
+accuracy tier on VGG16-BN and ResNet34, whereas both progressive conditions
+met only the relaxed tier. Protection effects were small on these architectures
+under either schedule (Table~\ref{tab:model_contrasts}). On MobileNetV3-Small
+the observed protection loss depended strongly on schedule. Three exploratory
+seeds limit the reliability of its rankings. The design has no pruned arm
+without recovery and therefore cannot isolate a recovery-training effect.
 
 \subsection{Scope of the Protection Claim}
 \label{sec:disc:scope}
@@ -594,7 +591,7 @@ the experiment did not evaluate adversarial robustness or security.
 
 \subsection{What the Controls Isolate}
 \label{sec:disc:controls}
-Three controls carry most of the inferential weight. The matched random-protection control excludes the same number of roots and
+The matched random-protection control excludes the same number of roots and
 matches their baseline MAC contribution as closely as the eligible sets allow.
 Its comparison with sensitivity-based exclusion measures the value of the
 selection criterion at the achieved budget. The from-scratch control trains the
@@ -632,9 +629,9 @@ recorded: a per-unit registry, a per-condition manifest, and a technical report
 that binds them. Conditions execute from frozen sources under an execution lock,
 so a change to the runner invalidates the lock instead of silently altering a
 result. The public provenance index records SHA-256 digests for the core shipped
-inputs and derived outputs. The two notebooks regenerate their tabular summaries
-and summary figures from explicit shipped inputs; the remaining generation
-records are retained in the private evidence set. Where the protocol changed
+inputs and derived outputs. The two notebooks regenerate their summary tables and plots. Separate Python
+scripts regenerate the manuscript figures, accuracy tiers, model contrasts, and
+architecture-specific runtime table from the released measurements. Where the protocol changed
 during the study, the change is recorded as a numbered amendment rather than
 folded into the description of what was planned. Artifacts
 that could not be traced to an authentic execution were quarantined and excluded
@@ -642,29 +639,20 @@ from every analysis reported here.
 
 \section{Conclusion}
 \label{sec:conclusion}
-This study set out to decompose structured pruning into separable mechanisms,
-execute the full registered matrix, and report what a blind sealed-test
-evaluation supports. It did so at full scale: 13 of 13 units, 170 of 170
-executed jobs, realized compression within 0.66 points of every requested
-target, one sealed evaluation of each job's checkpoint, and paired hardware
-measurements with protocol-defined validity exclusions. The evidence supports
-three bounded conclusions. First, under the shared recovery regime,
-budget-matched structured pruning retains at least 96\% of dense-baseline
-accuracy at the 40\% target across every registered condition on the two larger
-architectures. Second, at these budgets, none of the studied mechanisms
-(protection, ranking, schedule, inheritance source) shows a descriptive
-sealed-test advantage worth acting on for VGG16-BN or ResNet34, and the largest observed protected-minus-unprotected loss occurred on exploratory
-MobileNetV3-Small with progressive pruning at 40\% compression. Third, the retained hardware pairs have lower median serialized
-checkpoint size, but analytic MAC reduction and measured latency ratio have a near-zero observed linear correlation. Limitations: three convolutional architectures at CIFAR-100
-resolution, a single GPU model and measurement environment, no valid batch-128
-measurements, MobileNet-only batch-32 measurements, and uneven session coverage;
-MobileNetV3-Small's seed instability bounds the strength of any per-seed reading
-on it. Future work: extending the registered matrix to transformer backbones and
-higher resolutions, obtaining powered seed counts for the heterogeneous cells,
-and re-running the hardware protocol in a thermally controlled environment that
-satisfies all validity gates. All public artifacts and hashes, the sealed-test
-release, and the retained private evidence chain are available for independent
-verification as described in the Data availability statement.
+On VGG16-BN and ResNet34, all eight core cells at 25\% MAC reduction met the
+strict accuracy tier relative to dense recovery. At 40\%, one-shot pruning
+retained the strict tier on both architectures with and without protection;
+progressive pruning met the relaxed tier. Protection offered little observed
+benefit on either larger architecture. The largest protected-minus-unprotected
+loss occurred with progressive pruning on MobileNetV3-Small, for which only
+three seeds were available.
+
+Paired T4 measurements showed smaller checkpoints. The pooled batch-1 latency
+ratio lay inside the descriptive $\pm3\%$ band, although the VGG16-BN median
+showed a larger reduction in its single contributing session. Batch 32 covered
+MobileNet alone, and no valid batch-128 primary throughput estimate was
+available. Replication across seeds, devices, and complete hardware sessions
+would clarify which findings transfer beyond the measured settings.
 
 \section*{Acknowledgment}
 The authors thank Kaggle for computational resources and testing

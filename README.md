@@ -19,8 +19,7 @@ The primary endpoint uses the seed-matched dense recovery control.
 | ResNet34 | 78.67% | 77.77% (−0.89 pp) | 77.43% (−1.23 pp) |
 | MobileNetV3-Small | 45.48% | — | 41.21% (−4.27 pp, heterogeneous) |
 
-- Pruning + a uniform recovery budget keeps **≥96% of dense accuracy at the
-  40% target** on VGG16-BN and ResNet34, in every registered condition.
+- At 40% on VGG16-BN and ResNet34, both one-shot core conditions met the strict accuracy tier (≤1 pp loss against dense recovery). Both progressive conditions met the relaxed tier (≤2 pp).
 - **Protection shows no advantage** at matched budgets on the larger
   architectures (−0.15 to +0.02 pp) and averaged −3.2 and −11.2 pp on MobileNet for one-shot and progressive pruning at 40% (three seeds).
 - **The observed linear correlation of MAC reduction with latency ratio is near zero** (median
@@ -28,6 +27,8 @@ The primary endpoint uses the seed-matched dense recovery control.
   to 0.61–0.66 of dense.
 
 Run `python paper/analysis_tables.py` to regenerate the paired accuracy tiers, registered-model contrasts, and architecture-specific hardware tables. No valid batch-128 primary throughput estimate was available.
+
+The [Editorial Manager source archive](paper/neurocomputing-source.zip) contains the manuscript, tables, and vector figures in a single directory. Upload [highlights](paper/highlights.txt) separately.
 
 ## Verify in one command
 

@@ -18,7 +18,7 @@ Notebook 02 rebuilds `results/hardware_efficiency_summary.json` and
 Both overwrite only these derived outputs; their source artifacts remain
 unchanged.
 
-Run `python paper/analysis_tables.py` to reproduce the accuracy-tier, model-contrast, and architecture-specific runtime tables from the released JSON.
+Run `python paper/analysis_tables.py` to reproduce the accuracy-tier, model-contrast, and architecture-specific runtime tables from the released JSON. With Matplotlib installed, `python paper/analysis_figures.py` regenerates the two vector figures from the sealed rows and technical reports.
 
 **Read the per-unit results.** `results/technical_reports/<architecture>_seed_<seed>.json`
 contains each unit's condition rows (technical pass flags, achieved budgets,

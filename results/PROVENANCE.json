@@ -30,15 +30,15 @@
       "origin": "early standalone timing harness on the same GPU"
     },
     "paper/manuscript.pdf": {
-      "sha256": "987a200b39b6cbb6a41cdd915b08977e387eec6e9e6f1c1c3e417074d571b8b1",
+      "sha256": "b4360f6a1f77d2d6212ad662f6e32df963cfc9e11650e89e63c092cbdbc1a55c",
       "origin": "compiled manuscript (Neurocomputing format)"
     },
     "paper/manuscript.tex": {
-      "sha256": "b488e86e215671ecba8290d41433b77b98da76d0f8ba1aed4e6f66a9d283b81e",
+      "sha256": "414753e4e82b19d4bcade226d564b441d0c4777ddbc34ab5876dd7552d44b5b2",
       "origin": "manuscript LaTeX source (Neurocomputing format)"
     },
     "paper/highlights.txt": {
-      "sha256": "3251a5d243bf16f62ce14da086b60732cf27dd58a835d7d35f57a83e89bd862d",
+      "sha256": "9b965058fb3714e7d634700a0e2eb01cf36b0084097e9d0bb3210743c4e81a95",
       "origin": "highlights list (3-5 bullets, <=85 characters each)"
     },
     "figures/pareto_accuracy_macs.png": {
@@ -155,7 +155,23 @@
     },
     "paper/references_section.tex": {
       "origin": "manuscript reference list",
-      "sha256": "0cb2e69d2f60c454d121502ea76c43276f94b011336d01636f48593ce766bc87"
+      "sha256": "a2372aefdd0c726be62504032ebb7b7e5c6308f523a772a4d18d1bdb0d1f3a80"
+    },
+    "paper/analysis_figures.py": {
+      "origin": "vector plot generation from the release and per-unit reports",
+      "sha256": "f1c220d53fb07221b6a86b43e4fd6b53111dd367382a9d28bc4a9a0bae19683e"
+    },
+    "figures/pareto_accuracy_macs.pdf": {
+      "origin": "derived by paper/analysis_figures.py",
+      "sha256": "1be25cc0fd6e97a2d499f39dc22479269075c8e2604c66e3a4502e51eddb7967"
+    },
+    "figures/seed_consistency.pdf": {
+      "origin": "derived by paper/analysis_figures.py",
+      "sha256": "d34d19108f0199d434ecd512c79862d3e2695a28c88f915b667abec8ce23bc15"
+    },
+    "paper/neurocomputing-source.zip": {
+      "origin": "flat journal source package verified by independent compilation",
+      "sha256": "81df71a8a07eb9c2ffeba59c4d10d61253ec3a886b2e8303f1111387b608f1f4"
     }
   }
 }
