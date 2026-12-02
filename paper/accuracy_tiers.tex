@@ -1,0 +1,13 @@
+\begin{table*}[htbp]\centering\footnotesize
+\caption{Mean paired top-1 change (percentage points) against dense recovery. Tiers use unrounded losses: S, at most 1 point; R, above 1 and at most 2; O, above 2. A dash denotes an unregistered condition. U and P denote unprotected and sensitivity-protected roots.}\label{tab:accuracy_tiers}
+\begin{tabular}{lrrrrr}\toprule
+Condition & VGG 25\% & VGG 40\% & ResNet 25\% & ResNet 40\% & MobileNet 40\% \\ \midrule
+One-shot, U & $-0.33$ S & $-0.61$ S & $-0.23$ S & $-0.61$ S & $-3.12$ O \\
+One-shot, P & $-0.33$ S & $-0.66$ S & $-0.26$ S & $-0.54$ S & $-6.29$ O \\
+Progressive, U & $-0.43$ S & $-1.04$ R & $-0.71$ S & $-1.30$ R & $-3.12$ O \\
+Progressive, P & $-0.42$ S & $-1.08$ R & $-0.86$ S & $-1.44$ R & $-14.30$ O \\
+Uniform local & --- & $-0.80$ S & --- & $-0.70$ S & $-3.91$ O \\
+Taylor & --- & $-0.84$ S & --- & $-0.60$ S & $-1.59$ R \\
+Random protection & --- & $-0.82$ S & --- & $-0.58$ S & $-3.43$ O \\
+From scratch & --- & $-0.41$ S & --- & $-1.05$ R & $-1.48$ R \\
+\bottomrule\end{tabular}\end{table*}

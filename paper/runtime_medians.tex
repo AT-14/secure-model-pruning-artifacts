@@ -1,0 +1,9 @@
+\begin{table*}[htbp]\centering\footnotesize
+\caption{Retained hardware measurements by population. Absolute latencies are medians of per-row p50 values (ms); rates are pruned samples/s. Ratios are medians of within-block ratios to the bracketing dense recovery control. Jobs count distinct condition checkpoints by logical job ID.}\label{tab:runtime_medians}
+\begin{tabular}{lrrrrrrrr}\toprule
+Architecture & Batch & Pairs & Jobs & Dense ms & Pruned ms & Latency ratio & Rate & Rate ratio \\ \midrule
+MobileNetV3-Small & 1 & 72 & 24 & 5.26 & 5.25 & 0.988 & 190.5 & 1.012 \\
+ResNet34 & 1 & 84 & 60 & 4.76 & 4.66 & 0.984 & 214.6 & 1.017 \\
+VGG16-BN & 1 & 60 & 60 & 2.55 & 2.20 & 0.863 & 453.6 & 1.159 \\
+MobileNetV3-Small & 32 & 72 & 24 & 5.60 & 5.56 & 0.983 & 5757.7 & 1.017 \\
+\bottomrule\end{tabular}\end{table*}

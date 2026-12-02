@@ -30,15 +30,15 @@
       "origin": "early standalone timing harness on the same GPU"
     },
     "paper/manuscript.pdf": {
-      "sha256": "a2c40e2a6ad740da52d2339a1b347b1a4752126b19488e8c1c4a634af4dc6e88",
+      "sha256": "987a200b39b6cbb6a41cdd915b08977e387eec6e9e6f1c1c3e417074d571b8b1",
       "origin": "compiled manuscript (Neurocomputing format)"
     },
     "paper/manuscript.tex": {
-      "sha256": "3be5b64369c33cdaa96475d15353bd1327336afc1ae3286d63e57f35158c5ab7",
+      "sha256": "b488e86e215671ecba8290d41433b77b98da76d0f8ba1aed4e6f66a9d283b81e",
       "origin": "manuscript LaTeX source (Neurocomputing format)"
     },
     "paper/highlights.txt": {
-      "sha256": "af8b70e297b137ee4cfc05e6d9c051b6dad50ef322692c235d1eef01c9e0b3cd",
+      "sha256": "3251a5d243bf16f62ce14da086b60732cf27dd58a835d7d35f57a83e89bd862d",
       "origin": "highlights list (3-5 bullets, <=85 characters each)"
     },
     "figures/pareto_accuracy_macs.png": {
@@ -74,7 +74,7 @@
       "origin": "one-command re-derivation of the paper's headline numbers"
     },
     "CITATION.cff": {
-      "sha256": "109139f4af14c65bbc33b2ddc90c39d178db29e23bb913b56ddb2baacfaf0c38",
+      "sha256": "188c67b76c37bb3aff0d9747799df9a1dff8c03f2109fda49b65aaa6e0f3087f",
       "origin": "citation metadata"
     },
     "results/technical_reports/mobilenet_v3_small_cifar_seed_2026.json": {
@@ -128,6 +128,34 @@
     "results/technical_reports/vgg16_bn_cifar_seed_2030.json": {
       "sha256": "e535e0fe57ffd4f58d8c261fa319807af1f8268032cc5220cb87ab18206c71ea",
       "origin": "per-unit technical report (one per architecture-seed unit)"
+    },
+    "paper/analysis_tables.py": {
+      "origin": "revision analysis of the released accuracy and hardware rows",
+      "sha256": "ac7a76d12a875e060ac126c79ca54e78eceddb8ce6661c9a2ba2ce366e44ec5b"
+    },
+    "paper/accuracy_tiers.tex": {
+      "origin": "derived by paper/analysis_tables.py from the released measurements",
+      "sha256": "e4a9e42cda32cf398851271100a267b0de7228f52466b54a36f6f382c07f2d5c"
+    },
+    "paper/model_contrasts.tex": {
+      "origin": "derived by paper/analysis_tables.py from the released measurements",
+      "sha256": "661622e25cd1702bbda62f1732ddf69a34b58d7914fb6260fce9d8cd31425188"
+    },
+    "paper/runtime_medians.tex": {
+      "origin": "derived by paper/analysis_tables.py from the released measurements",
+      "sha256": "1889e50e1e0c8281b28422b9f3cb3bf93e80741a6659263cedd682f54d76740e"
+    },
+    "paper/condition_budget.tex": {
+      "origin": "budget fidelity from technical reports",
+      "sha256": "b8505e625912bb907a86563a76a99642ecb6f5b43966f25ea0d40245437a8617"
+    },
+    "paper/unit_completion.tex": {
+      "origin": "unit completion from technical reports",
+      "sha256": "97465d5af6321452067e2a885c7791885e0bdda01a6e244b72955a75ae30ce5d"
+    },
+    "paper/references_section.tex": {
+      "origin": "manuscript reference list",
+      "sha256": "0cb2e69d2f60c454d121502ea76c43276f94b011336d01636f48593ce766bc87"
     }
   }
 }
