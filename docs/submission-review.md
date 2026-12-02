@@ -21,7 +21,7 @@
 - Cross-checked the split seeds, augmentation, model constructors, treatment logic and candidate-set selection against the released driver. The paper now records reflection padding, deterministic spatial means and the sampled candidate pool.
 - Reconciled 170 sealed rows with the registered jobs. Two pairs share checkpoint digests, giving 168 distinct digests. The original training and timed GPU runs were not repeated.
 - Linked the dataset and model families to their original publications. The final manuscript contains 22 cited bibliography entries, a corresponding-author email, six keywords, CRediT roles, funding, competing-interest, data-availability and AI-use statements. The separate file has five highlights, each at most 77 characters.
-- Built the figures directly from the measured rows as vector PDFs. Compiled the flat LaTeX source ZIP in a clean directory and compared the extracted PDF text with the repository build. The 13-page build resolves its figure, table, section and bibliography references.
+- Built the figures directly from the measured rows as vector PDFs. Compiled the flat LaTeX source ZIP in a clean directory and compared the extracted PDF text with the repository build. The 12-page build resolves its figure, table, section and bibliography references.
 
 ## Author sign-off
 
