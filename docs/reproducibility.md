@@ -18,12 +18,14 @@ Notebook 02 rebuilds `results/hardware_efficiency_summary.json` and
 Both overwrite only these derived outputs; their source artifacts remain
 unchanged.
 
+Run `python paper/analysis_tables.py` to reproduce the accuracy-tier, model-contrast, and architecture-specific runtime tables from the released JSON. With Matplotlib installed, `python paper/analysis_figures.py` regenerates the two vector figures from the sealed rows and technical reports.
+
 **Read the per-unit results.** `results/technical_reports/<architecture>_seed_<seed>.json`
 contains each unit's condition rows (technical pass flags, achieved budgets,
-structural checks) — the tables in the paper are direct views of these.
+structural checks) — these records supply the completion and budget-fidelity tables.
 
 **Browse the sealed evaluation.** `results/sealed_test_release.json` holds one
-row per trained model (170 rows: top-1/top-5 accuracy, macro-F1, NLL,
+row per logical job (170 rows, 168 distinct checkpoint digests: top-1/top-5 accuracy, macro-F1, NLL,
 calibration error, per-class accuracies), each bound to its checkpoint digest,
 with the withheld test set's digest in the document header.
 
@@ -42,7 +44,7 @@ scope is the artifact verification and summary recomputation described above.
 The complete execution configuration and helper files are available from the
 corresponding author on request.
 
-## Honesty notes (also stated in the paper)
+## Scope of the released measurements
 
 - The sealed test was evaluated once, blind, after all design decisions; the
   numbers here are from that single evaluation.

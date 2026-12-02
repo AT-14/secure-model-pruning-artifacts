@@ -1,29 +1,34 @@
-# Secure Model Pruning with Deterministic Training for Hardware-Efficient AI
+# Structured Pruning at Matched Compute Budgets: Effects of Root Protection and Pruning Schedule
 
-**Official artifact repository for the paper** (Neurocomputing submission).
+**Official artifact repository for the paper** (Neurocomputing submission). The historical repository URL is retained for existing citations.
 
 One question drove this study: *when everything else is controlled, which
 ingredients of a structured-pruning recipe actually matter?* We ran the full
-factorial experiment — 13 units, **170 deterministically trained models**,
+factorial experiment — 13 units, **170 logical jobs** (168 distinct released checkpoint digests),
 budgets matched within 0.66 pp — and evaluated **each logical job's checkpoint
 exactly once, blind**, against a withheld 10,000-image test set.
 
 ## Headline results (sealed test)
 
+Secondary comparison with the original dense model (changes computed before rounding).
+The primary endpoint uses the seed-matched dense recovery control.
+
 | Architecture | Dense | 25% MACs cut | 40% MACs cut |
 |---|---|---|---|
-| VGG16-BN | 73.81% | 73.26% (−0.55 pp) | 72.85% (−0.96 pp) |
-| ResNet34 | 78.67% | 77.77% (−0.90 pp) | 77.43% (−1.24 pp) |
+| VGG16-BN | 73.81% | 73.26% (−0.56 pp) | 72.85% (−0.96 pp) |
+| ResNet34 | 78.67% | 77.77% (−0.89 pp) | 77.43% (−1.23 pp) |
 | MobileNetV3-Small | 45.48% | — | 41.21% (−4.27 pp, heterogeneous) |
 
-- Pruning + a uniform recovery budget keeps **≥96% of dense accuracy at the
-  40% target** on VGG16-BN and ResNet34, in every registered condition.
+- At 40% on VGG16-BN and ResNet34, both one-shot core conditions met the strict accuracy tier (≤1 pp loss against dense recovery). Both progressive conditions met the relaxed tier (≤2 pp).
 - **Protection shows no advantage** at matched budgets on the larger
-  architectures (−0.15 to +0.02 pp) and **harms the smallest** (−3.2 to
-  −11.2 pp at 40%). Reported as an honest, descriptive negative outcome.
-- **MAC reduction is weakly correlated with wall-clock latency** (median
+  architectures (−0.15 to +0.02 pp) and averaged −3.2 and −11.2 pp on MobileNet for one-shot and progressive pruning at 40% (three seeds).
+- **The observed linear correlation of MAC reduction with latency ratio is near zero** (median
   latency ratio 0.97–0.98; Pearson r = −0.07), while checkpoint size drops
-  reliably to 0.61–0.66 of dense.
+  to 0.61–0.66 of dense.
+
+Run `python paper/analysis_tables.py` to regenerate the paired accuracy tiers, registered-model contrasts, and architecture-specific hardware tables. No valid batch-128 primary throughput estimate was available.
+
+The [Editorial Manager source archive](paper/neurocomputing-source.zip) contains the manuscript, tables, and vector figures in a single directory. Upload [highlights](paper/highlights.txt) separately.
 
 ## Verify in one command
 

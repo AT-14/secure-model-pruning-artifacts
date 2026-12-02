@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this study or its artifacts, please cite both the paper and the artifact repository."
-title: "Secure Model Pruning with Deterministic Training for Hardware-Efficient AI"
+title: "Structured Pruning at Matched Compute Budgets: Effects of Root Protection and Pruning Schedule"
 authors:
   - family-names: "Abu Zaid"
     given-names: "Abdallah"
@@ -15,12 +15,11 @@ repository-code: "https://github.com/AT-14/secure-model-pruning-artifacts"
 abstract: >-
   A factorial study of structured channel pruning on CIFAR-100 across
   VGG16-BN, ResNet34, and MobileNetV3-Small: 13 experimental units, 170
-  deterministically trained models, and one blind sealed-test evaluation.
+  logical jobs, and one blind sealed-test evaluation.
   Pruning with a uniform recovery budget retains at least 96 percent of dense
   accuracy at the 40 percent compression target on the two larger
-  architectures; protection shows no advantage at matched budgets and is
-  harmful on the smallest architecture; analytic MAC reduction is weakly
-  correlated with measured latency.
+  architectures; protection outcomes on MobileNet vary by schedule across three seeds. The
+  observed correlation of MAC reduction with latency ratio is near zero.
 keywords:
   - deterministic training
   - model pruning

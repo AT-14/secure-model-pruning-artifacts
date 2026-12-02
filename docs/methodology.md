@@ -15,20 +15,17 @@ convolutional architectures:
 | ResNet34 | confirmatory | 2026–2030 (5) | same as VGG16-BN |
 | MobileNetV3-Small | exploratory (descriptive reporting only) | 2026–2028 (3) | the 8 recipes at the 40% target + 2 reference runs = 10 |
 
-**Total: 13 units, 170 trained models, every one evaluated once on the sealed
-test.**
+**Total: 13 units, 170 logical jobs and 168 distinct checkpoint digests. The sealed release contains one row per job.**
 
 ## The recipes (what each condition isolates)
 
 All recipes prune **whole Conv2d output channels** (filters, with their coupled
 BatchNorm, bias, and downstream kernels), using a dependency-graph pruning
-implementation, then apply the same 30-epoch recovery retraining.
+implementation, then apply 30 epochs of recovery when inheriting weights. The from-scratch control follows a separate 190-epoch schedule.
 
 1. **Core axis (at 25% and 40% MACs-reduction targets):** global-L2 ranking ×
    {one-shot, progressive four-stage schedule} × {protection on/off}.
-   Protection = the 25% of convolution layers whose damage (measured by a
-   10%-probe test cut against a fixed 1,024-image calibration set) is largest —
-   get shielded from the pruning score at the same fixed target.
+   A local 10% probe measures the calibration-loss increase for each scorable root on 1,024 fixed examples. The protected condition excludes the top quarter of scored roots, rounded up, from direct pruning.
 2. **Ranking-alternative axes (40% only):** Taylor importance, random
    protection (the shield list chosen at random — a control), and a uniform
    local-L2 variant.
@@ -39,8 +36,8 @@ implementation, then apply the same 30-epoch recovery retraining.
 
 ## The fixed rules (selected)
 
-- Deterministic training: fixed seeds controlling all random choices; exact
-  GPU arithmetic; identical data order for the branches compared.
+- Deterministic training: fixed seeds controlling all random choices; deterministic
+  operations in the pinned environment; identical data order for the branches compared.
 - Budget tolerance: realized compression must land within **1.0 percentage
   point** of the requested target; observed worst case **0.66 pp**.
 - Data handling: the official test set was withheld physically outside the
