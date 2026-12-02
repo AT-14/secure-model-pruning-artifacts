@@ -30,11 +30,11 @@
       "origin": "early standalone timing harness on the same GPU"
     },
     "paper/manuscript.pdf": {
-      "sha256": "b4360f6a1f77d2d6212ad662f6e32df963cfc9e11650e89e63c092cbdbc1a55c",
+      "sha256": "bb205c7bedca56a6ba8da34966a1620c8868f2e823534530f9398090adb9f926",
       "origin": "compiled manuscript (Neurocomputing format)"
     },
     "paper/manuscript.tex": {
-      "sha256": "414753e4e82b19d4bcade226d564b441d0c4777ddbc34ab5876dd7552d44b5b2",
+      "sha256": "81313ef7694e3dad5df8243ba11ed58a58fb85f3cc54e497b7ae8f2f80120dbe",
       "origin": "manuscript LaTeX source (Neurocomputing format)"
     },
     "paper/highlights.txt": {
@@ -171,7 +171,7 @@
     },
     "paper/neurocomputing-source.zip": {
       "origin": "flat journal source package verified by independent compilation",
-      "sha256": "81df71a8a07eb9c2ffeba59c4d10d61253ec3a886b2e8303f1111387b608f1f4"
+      "sha256": "3921999ed3f132f6ecb74999528414dd8e231beb867076f17165e4c5fd86b24b"
     }
   }
 }
