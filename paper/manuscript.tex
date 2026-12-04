@@ -264,8 +264,8 @@ outcomes are observed.
 \label{sec:method:schedule}
 
 The one-shot schedule reaches the final structure before recovery epoch 1. The
-progressive schedule reaches cumulative fractions of 25\%, 50\%, 75\%, and 100\%
-of its final achieved-MAC target before recovery epochs 1, 8, 16, and 23, so
+progressive schedule targets cumulative fractions of 25\%, 50\%, 75\%, and 100\%
+of its final requested MAC reduction before recovery epochs 1, 8, 16, and 23, so
 recovery takes place between pruning events and the label ``progressive'' is
 warranted. At each stage the importance scores are recomputed from the current
 recovered weights while the protected-root set stays fixed from the dense
@@ -343,20 +343,18 @@ hardware measurement blocks.
 \label{sec:setup:training}
 
 Dense training runs 160 epochs with batch size 128, SGD at learning rate 0.1,
-momentum 0.9, and weight decay $5\times10^{-4}$, with a single cosine decay to
-zero. Augmentation is a random $32\times32$ crop with four-pixel reflection padding and a
+momentum 0.9, and weight decay $5\times10^{-4}$, with learning rate $0.1[1+\cos(\pi(e-1)/160)]/2$ at epoch $e=1,\ldots,160$. Augmentation is a random $32\times32$ crop with four-pixel reflection padding and a
 horizontal flip. The checkpoint with the highest validation top-1 is retained,
-and the earliest epoch wins an exact tie. Every dense and pruned recovery branch
+and the earliest epoch wins an exact tie. Every inherited dense or pruned recovery branch
 runs 30 epochs with SGD at learning rate 0.01 and the same momentum and weight
 decay, under one cosine schedule spanning all 30 epochs, with no method-specific
 tuning, early stopping, or extra batch-normalization recalibration. Final
-checkpoint selection is restricted to epochs 23--30. SGD is rebuilt with empty
+checkpoint selection for these recovery branches uses the highest validation top-1 across epochs 23--30, taking the earliest exact tie. SGD is rebuilt with empty
 momentum before epochs 1, 8, 16, and 23 while the global cosine continues without
 restart, and all branches of a unit share the same epoch-specific minibatch order
 and augmentation stream. The from-scratch control uses the channel configuration produced by unprotected
 one-shot global $L_2$ pruning at the 40\% target. It reinitializes the retained modules
-and trains them for 190 epochs under the baseline optimizer and
-augmentation policy; it is exploratory because equal epoch counts do not imply
+and trains them for 190 epochs under the baseline optimizer and augmentation policy, using the final checkpoint; it is exploratory because equal epoch counts do not imply
 equal optimization compute.
 
 \subsection{Hardware Measurement Protocol}

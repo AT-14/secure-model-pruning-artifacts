@@ -5,8 +5,7 @@
   protection probe, channel pruning, recovery training), and runs the per-job
   audit battery. It is shipped byte-identical to the audited version for
   inspection; its digest is recorded in `results/PROVENANCE.json`.
-- `aggregate_evaluator.py` — the aggregate-only evaluator applied downstream
-  of the released per-row data. Its original `gate5` imports are retained for
+- `aggregate_evaluator.py` — the aggregate-only evaluator source snapshot for scoring frozen checkpoints and computing per-job metrics. Its original `gate5` imports are retained for
   source-level provenance.
 - `requirements.txt` — the pinned environment that produced the results
   (CUDA GPU required for training; the analysis notebooks in `../notebooks/`

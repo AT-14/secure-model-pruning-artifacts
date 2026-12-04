@@ -1,5 +1,19 @@
 # Neurocomputing submission review
 
+## Submission candidate
+
+Use the manuscript PDF, source ZIP, supplementary ZIP and highlights from the same revision. The cover letter is supplied separately to the corresponding author.
+
+| Check | Outcome |
+|---|---|
+| Released results | All 170 job IDs reconcile to the registry. All 170 row digests verify. The class counts reproduce every top-1 score. The two pairs of jobs sharing checkpoint digests also share all released metrics. |
+| Hardware | For all 288 retained pairs, achieved MAC reduction and checkpoint bytes agree with the technical reports. Paired latency, throughput, memory and size ratios reproduce from the recorded numerator and denominator. |
+| Analysis | All 15 headline checks pass. Both notebooks reproduce the released JSON summaries. The table, supplement and figure scripts regenerate their outputs. The four supplementary tables match the upload archive byte for byte. |
+| Methods | The manuscript now gives the implemented dense learning-rate schedule, the validation window and tie rule for inherited recovery, and the final-epoch selection for the from-scratch control. The random-protection and dense-recovery descriptions in the repository match the study design. |
+| Submission files | All 53 provenance hashes verify. A clean build of the editable source ZIP reproduces the text of the 15-page PDF, with all 22 bibliography entries cited and no unresolved references. Figure 3 is on page 11 and Discussion begins on page 12. The five highlights are each within 85 characters. |
+
+The manuscript describes the internal protocol freeze. It makes no claim of public preregistration. The released data support reanalysis, while independent retraining and private execution history remain outside this verification. The CIFAR-100-only design, low MobileNet baseline, incomplete hardware coverage and unavailable root identities are disclosed. Author sign-off and the journal's live submission checks remain.
+
 ## Earlier manuscript revision (superseded page and table numbers)
 
 | Point | Disposition in the revised manuscript |
@@ -16,7 +30,7 @@
 | Citations | Updated the source supporting post-pruning recovery and the PMLR, ICLR, ECCV and NeurIPS entries. The Neural Networks paper has an article number. Wang et al. is cited as published online because the publisher lists it in Articles in Advance. DOIs use a common URL format. |
 | Wording and conclusion | Rewrote the MobileNet range, the two schedule-specific losses and informal phrases. The conclusion distinguishes the one-shot and progressive accuracy tiers at 40% on the larger architectures. |
 
-## Additional checks
+## Checks on the earlier manuscript revision
 
 - Cross-checked the split seeds, augmentation, model constructors, treatment logic and candidate-set selection against the released driver. The paper now records reflection padding, deterministic spatial means and the sampled candidate pool.
 - Reconciled 170 sealed rows with the registered jobs. Two pairs share checkpoint digests, giving 168 distinct digests. The original training and timed GPU runs were not repeated.
