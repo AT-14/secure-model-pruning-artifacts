@@ -1,0 +1,14 @@
+architecture,seed,roots_per_set,identical_checkpoint,root_names_and_overlap
+mobilenet_v3_small_cifar,2026,3,False,unavailable in public reports
+mobilenet_v3_small_cifar,2027,3,False,unavailable in public reports
+mobilenet_v3_small_cifar,2028,3,False,unavailable in public reports
+resnet34_cifar,2026,4,False,unavailable in public reports
+resnet34_cifar,2027,4,False,unavailable in public reports
+resnet34_cifar,2028,4,False,unavailable in public reports
+resnet34_cifar,2029,4,False,unavailable in public reports
+resnet34_cifar,2030,4,False,unavailable in public reports
+vgg16_bn_cifar,2026,4,False,unavailable in public reports
+vgg16_bn_cifar,2027,4,False,unavailable in public reports
+vgg16_bn_cifar,2028,4,False,unavailable in public reports
+vgg16_bn_cifar,2029,4,True,unavailable in public reports
+vgg16_bn_cifar,2030,4,True,unavailable in public reports

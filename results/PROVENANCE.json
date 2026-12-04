@@ -30,11 +30,11 @@
       "origin": "early standalone timing harness on the same GPU"
     },
     "paper/manuscript.pdf": {
-      "sha256": "bb205c7bedca56a6ba8da34966a1620c8868f2e823534530f9398090adb9f926",
+      "sha256": "04fb0eb80d8b96a444523c3924fcc933108b8604acfc54614f7ef1e2a8937f18",
       "origin": "compiled manuscript (Neurocomputing format)"
     },
     "paper/manuscript.tex": {
-      "sha256": "81313ef7694e3dad5df8243ba11ed58a58fb85f3cc54e497b7ae8f2f80120dbe",
+      "sha256": "8109eaadfb3932b7294c6b9aba4ea01fbb47ef685412b678e842260513a839f4",
       "origin": "manuscript LaTeX source (Neurocomputing format)"
     },
     "paper/highlights.txt": {
@@ -74,7 +74,7 @@
       "origin": "one-command re-derivation of the paper's headline numbers"
     },
     "CITATION.cff": {
-      "sha256": "188c67b76c37bb3aff0d9747799df9a1dff8c03f2109fda49b65aaa6e0f3087f",
+      "sha256": "71ebb340618ccb9cd1adbf370a54fa4632c4d0f07188715f34069f0f8dd76c35",
       "origin": "citation metadata"
     },
     "results/technical_reports/mobilenet_v3_small_cifar_seed_2026.json": {
@@ -131,7 +131,7 @@
     },
     "paper/analysis_tables.py": {
       "origin": "revision analysis of the released accuracy and hardware rows",
-      "sha256": "ac7a76d12a875e060ac126c79ca54e78eceddb8ce6661c9a2ba2ce366e44ec5b"
+      "sha256": "b09cb6d8263ee5ef851ac78e283743ad3a3dfb210e2c63236662d9f645401cdc"
     },
     "paper/accuracy_tiers.tex": {
       "origin": "derived by paper/analysis_tables.py from the released measurements",
@@ -139,7 +139,7 @@
     },
     "paper/model_contrasts.tex": {
       "origin": "derived by paper/analysis_tables.py from the released measurements",
-      "sha256": "661622e25cd1702bbda62f1732ddf69a34b58d7914fb6260fce9d8cd31425188"
+      "sha256": "88f75cb71174396bb9abf65669cb11005f8de4f1557f6bc1a1220914fa7fc009"
     },
     "paper/runtime_medians.tex": {
       "origin": "derived by paper/analysis_tables.py from the released measurements",
@@ -155,23 +155,63 @@
     },
     "paper/references_section.tex": {
       "origin": "manuscript reference list",
-      "sha256": "a2372aefdd0c726be62504032ebb7b7e5c6308f523a772a4d18d1bdb0d1f3a80"
+      "sha256": "41b7329520185bfdd05a68988cfbc6036c9a079ac882faba3cb9b02e0bee4c47"
     },
     "paper/analysis_figures.py": {
       "origin": "vector plot generation from the release and per-unit reports",
-      "sha256": "f1c220d53fb07221b6a86b43e4fd6b53111dd367382a9d28bc4a9a0bae19683e"
+      "sha256": "71f2be1c6501f3da3943a4ca95bc299a923740878225e7945039a133b681ca7d"
     },
     "figures/pareto_accuracy_macs.pdf": {
       "origin": "derived by paper/analysis_figures.py",
-      "sha256": "1be25cc0fd6e97a2d499f39dc22479269075c8e2604c66e3a4502e51eddb7967"
+      "sha256": "b31984dfeb9563db7bd1614e7b645aed03ca7a58e1e2f9a659f0348f897bf5a4"
     },
     "figures/seed_consistency.pdf": {
       "origin": "derived by paper/analysis_figures.py",
-      "sha256": "d34d19108f0199d434ecd512c79862d3e2695a28c88f915b667abec8ce23bc15"
+      "sha256": "8cfe5d45c4f61a58b0105057133826c36b28664eb3527fe7dfd931994a3b3611"
     },
     "paper/neurocomputing-source.zip": {
       "origin": "flat journal source package verified by independent compilation",
-      "sha256": "3921999ed3f132f6ecb74999528414dd8e231beb867076f17165e4c5fd86b24b"
+      "sha256": "a473629b73321442c526bfcf4bd0a6da2156459050e22fa75a6f198ea5ff7616"
+    },
+    "paper/analysis_supplement.py": {
+      "origin": "analysis script for supplementary tables and coverage",
+      "sha256": "650ea6dd54d8edfb4fcaf90a75365827e778a37f2a530845943fe50f2b904bb8"
+    },
+    "paper/coverage.tex": {
+      "origin": "derived: retained hardware pairs by allocation",
+      "sha256": "fa82947ac5120323b9baaa01295f6369a1e6030ccb584dd87169d5bb529e4b3e"
+    },
+    "paper/schedule_contrasts.tex": {
+      "origin": "derived: paired schedule contrasts",
+      "sha256": "6872a1cdad7a7ef1ec50cfa1002223c052aa7099405500447caff7c8e89b800d"
+    },
+    "figures/hardware_scatter.pdf": {
+      "origin": "derived: retained hardware pairs by batch",
+      "sha256": "93a00025c33d614f2f42bcaefa11b7dc125412dc4c6c48b670644aabe27e71bb"
+    },
+    "paper/supplementary-tables.zip": {
+      "origin": "packaged supplementary tables S1 to S4 with definitions",
+      "sha256": "03e657b9428c225662ed8544ec79330c7378dd716833465349623e3f063db159"
+    },
+    "paper/supplement/resources.csv": {
+      "origin": "derived: supplementary table from released measurements",
+      "sha256": "a3eaedc48ae72d2e16e9fcc89e117d481872b067efd2b15a5f759175cd7177fb"
+    },
+    "paper/supplement/per_class.csv": {
+      "origin": "derived: supplementary table from released measurements",
+      "sha256": "836db4793c8dbd004cfe811a8e29afe3a7d0922b8c1a4e5e1669a30863e066e7"
+    },
+    "paper/supplement/README.txt": {
+      "origin": "supplementary table definitions",
+      "sha256": "f4b9c1df65e6ef744e9e6bf3019d2200e672f02002ec8db5701aaeb3b745d2c3"
+    },
+    "paper/supplement/accuracy.csv": {
+      "origin": "derived: supplementary table from released measurements",
+      "sha256": "b8c31d181833ff8dffc776540d1f0dd55bb5d0a3e8ca58ae23acd192b615610c"
+    },
+    "paper/supplement/protection.csv": {
+      "origin": "derived: supplementary table from released measurements",
+      "sha256": "451f3656cea12fada46ef55015eb3c72b33bb7ffb9c3293b01d7a2e102af7cbe"
     }
   }
 }

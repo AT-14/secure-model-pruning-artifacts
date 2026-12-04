@@ -87,11 +87,25 @@ def accuracy():
                 values.append(f"${effect:.3f}\\;[{effect-half_width:.3f}, {effect+half_width:.3f}]$")
             lines.append(" & ".join(values))
     write_table("model_contrasts", "Estimated protection effects (protected minus unprotected, "
-                "percentage points) from the registered full factorial random-intercept model. "
+                "percentage points) from the internally specified full factorial random-intercept model. "
                 "Brackets give approximate pointwise 95\\% Wald intervals. "
                 f"REML seed-intercept and residual variances are {seed_var:.4f} and "
                 f"{residual_var:.4f} squared percentage points, respectively.", "lrrr",
                 r"Architecture & Target (\%) & One-shot & Progressive", lines)
+
+    lines = []
+    for a in list(ARCH)[:2]:
+        for t in (.25, .4):
+            values = [ARCH[a], str(round(100*t))]
+            for one_shot, progressive in zip(CORE[:2], CORE[2:]):
+                effect = mean(cells[a, t, progressive][s] - cells[a, t, one_shot][s]
+                              for s in cells[a, t, one_shot])
+                values.append(f"${effect:.3f}\\;[{effect-half_width:.3f}, {effect+half_width:.3f}]$")
+            lines.append(" & ".join(values))
+    write_table("schedule_contrasts", "Progressive minus one-shot top-1 accuracy at matched "
+                "target and protection (percentage points). Brackets give pointwise approximate "
+                "95\\% Wald intervals from the same model.", "lrrr",
+                r"Architecture & Target (\%) & Unprotected & Protected", lines)
 
 
 def hardware():
