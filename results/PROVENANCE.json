@@ -30,11 +30,11 @@
       "origin": "early standalone timing harness on the same GPU"
     },
     "paper/manuscript.pdf": {
-      "sha256": "4755aa7c3691ad505ff01667747482b3b393884a7087963a0c349cbc722741f3",
+      "sha256": "ecd7213deac5ab7f5a44a7ec239d2cf876dd61643a5ab2fe2f0a48e2a1c3736f",
       "origin": "compiled manuscript (Neurocomputing format)"
     },
     "paper/manuscript.tex": {
-      "sha256": "3f8c7999abfd57b296f95c8da805b4dab68b40cff7698d310fe7652099d7441e",
+      "sha256": "e1784c8c182cd0b89b303fff797d2a0584875721f54c9c671b0e7a46d319dfe7",
       "origin": "manuscript LaTeX source (Neurocomputing format)"
     },
     "paper/highlights.txt": {
@@ -155,7 +155,7 @@
     },
     "paper/references_section.tex": {
       "origin": "manuscript reference list",
-      "sha256": "41b7329520185bfdd05a68988cfbc6036c9a079ac882faba3cb9b02e0bee4c47"
+      "sha256": "58ff2d275d5040a5f0268aea754856fba6640095f786e78b7cf35a3c25508f25"
     },
     "paper/analysis_figures.py": {
       "origin": "vector plot generation from the release and per-unit reports",
@@ -171,7 +171,7 @@
     },
     "paper/neurocomputing-source.zip": {
       "origin": "flat journal source package verified by independent compilation",
-      "sha256": "e88dffc5f4b7129cd4ac11a9655fa09f7e284cc958fd208603c6eca5cf34c719"
+      "sha256": "9c269e8643441e2290b3e3add0e48092620d4d552e04023e1aa5f38c1ecf3333"
     },
     "paper/analysis_supplement.py": {
       "origin": "analysis script for supplementary tables and coverage",
