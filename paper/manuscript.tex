@@ -25,7 +25,7 @@
 \author[org1]{Abdallah Abu Zaid\corref{cor1}}
 \ead{700045461@uaeu.ac.ae}
 \author[org1]{Mohammad Masud}
-\affiliation[org1]{organization={United Arab Emirates University},city={Al Ain},country={UAE}}
+\affiliation[org1]{organization={Department of Computer Science and Software Engineering, United Arab Emirates University},city={Al Ain},country={UAE}}
 
 \cortext[cor1]{Corresponding author.}
 
@@ -363,7 +363,7 @@ equal optimization compute.
 \subsection{Hardware Measurement Protocol}
 \label{sec:setup:hardware}
 
-Measurements are taken on Kaggle NVIDIA T4 allocations in FP32 with eager
+Measurements are taken on NVIDIA T4 allocations in FP32 with eager
 PyTorch/cuDNN, contiguous NCHW inputs, \texttt{model.eval()}, and inference mode,
 with inputs resident on the GPU; loading, serialization, augmentation, transfer,
 and model construction are outside the timed regions. Each checkpoint and each
@@ -659,10 +659,6 @@ MobileNet alone, and no valid batch-128 primary throughput estimate was
 available. Replication across seeds, devices, and complete hardware sessions
 would clarify which findings transfer beyond the measured settings.
 
-\section*{Acknowledgment}
-The authors thank Kaggle for computational resources and testing
-infrastructure.
-
 \section*{CRediT authorship contribution statement}
 \textbf{Abdallah Abu Zaid:} Conceptualization, Methodology, Software,
 Investigation, Data curation, Formal analysis, Writing -- original draft,
@@ -675,9 +671,7 @@ personal relationships that could have appeared to influence the work reported
 in this paper.
 
 \section*{Funding}
-This research did not receive any specific grant from funding agencies in the
-public, commercial, or not-for-profit sectors. Computational resources were
-provided through Kaggle GPU instances.
+This research received no funding.
 
 \section*{Data availability}
 The public repository contains the registry, per-unit technical reports, sealed outcomes for all 170 jobs, paired hardware measurements, and supplementary tables. The file \path{results/PROVENANCE.json} records file digests. Run \path{reproduce.py} to check the headline values. The analysis scripts under \path{paper/} regenerate the contrasts, figures and supplements. The repository is available at \url{https://github.com/AT-14/secure-model-pruning-artifacts}. Checkpoint payloads and the digest-verified

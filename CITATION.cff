@@ -5,11 +5,11 @@ authors:
   - family-names: "Abu Zaid"
     given-names: "Abdallah"
     orcid: "https://orcid.org/0009-0000-2281-9736"
-    affiliation: "United Arab Emirates University, Al Ain, UAE"
+    affiliation: "Department of Computer Science and Software Engineering, United Arab Emirates University, Al Ain, UAE"
   - family-names: "Masud"
     given-names: "Mohammad"
     orcid: "https://orcid.org/0000-0002-5274-5982"
-    affiliation: "United Arab Emirates University, Al Ain, UAE"
+    affiliation: "Department of Computer Science and Software Engineering, United Arab Emirates University, Al Ain, UAE"
 license: "MIT"
 repository-code: "https://github.com/AT-14/secure-model-pruning-artifacts"
 abstract: >-

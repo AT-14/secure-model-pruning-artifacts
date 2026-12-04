@@ -30,11 +30,11 @@
       "origin": "early standalone timing harness on the same GPU"
     },
     "paper/manuscript.pdf": {
-      "sha256": "75dd9512e067674634c8031cb61fda70fd00e23ea7a9c67f5c5a3f1a5f19cae8",
+      "sha256": "04fb0eb80d8b96a444523c3924fcc933108b8604acfc54614f7ef1e2a8937f18",
       "origin": "compiled manuscript (Neurocomputing format)"
     },
     "paper/manuscript.tex": {
-      "sha256": "bc755d6ada6cdb41233938cb2a4043591df740d35696cd8ef342a44f5a58db99",
+      "sha256": "8109eaadfb3932b7294c6b9aba4ea01fbb47ef685412b678e842260513a839f4",
       "origin": "manuscript LaTeX source (Neurocomputing format)"
     },
     "paper/highlights.txt": {
@@ -74,7 +74,7 @@
       "origin": "one-command re-derivation of the paper's headline numbers"
     },
     "CITATION.cff": {
-      "sha256": "66f02e606ebe7937cc77560e29534a2129276a156f3b25308e27eed3e47d5be1",
+      "sha256": "71ebb340618ccb9cd1adbf370a54fa4632c4d0f07188715f34069f0f8dd76c35",
       "origin": "citation metadata"
     },
     "results/technical_reports/mobilenet_v3_small_cifar_seed_2026.json": {
@@ -171,7 +171,7 @@
     },
     "paper/neurocomputing-source.zip": {
       "origin": "flat journal source package verified by independent compilation",
-      "sha256": "7261b843164014d417a75bdc2c01542a4791348ada757035c0eca56eb3ea3ff5"
+      "sha256": "a473629b73321442c526bfcf4bd0a6da2156459050e22fa75a6f198ea5ff7616"
     },
     "paper/analysis_supplement.py": {
       "origin": "analysis script for supplementary tables and coverage",
