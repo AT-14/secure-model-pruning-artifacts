@@ -26,7 +26,7 @@
 \author[org1]{Abdallah Abu Zaid\corref{cor1}}
 \ead{700045461@uaeu.ac.ae}
 \author[org1]{Mohammad Masud}
-\affiliation[org1]{organization={Department of Computer Science and Software Engineering, United Arab Emirates University},city={Al Ain},country={UAE}}
+\affiliation[org1]{organization={Department of Computer Science and Software Engineering, United Arab Emirates University},addressline={P.O. Box 15551},city={Al Ain},country={United Arab Emirates}}
 
 \cortext[cor1]{Corresponding author.}
 
@@ -212,7 +212,7 @@ The authors report an internal protocol freeze on 19 September 2026 (v1.0), foll
 hash-locked; the runner records the SHA-256 of its own source and of every input, and a shared
 execution lock prevents the intervention code from changing between conditions.
 
-OpenCode assisted implementation of the pruning workflow and preparation of the artifacts. For the analyses of the released aggregates, OpenAI Codex assisted with code for the paired contrasts, supplementary summaries and plots. The public analysis scripts specify the calculations and their inputs.
+OpenCode assisted implementation of the pruning workflow and preparation of the artifacts. For the analyses of the released aggregates, OpenAI Codex assisted with code for the paired contrasts, supplementary summaries and plots. The figures were drawn directly from the released measurements with Matplotlib 3.10.8~\cite{mplsoftware,hunter}. The public analysis scripts specify the calculations and their inputs.
 
 \subsection{Seeded Execution Protocol}
 \label{sec:method:determinism}
@@ -222,8 +222,8 @@ The from-scratch branch uses it to select a topology before reinitialization. Da
 splitting and calibration use fixed study-wide seeds; augmentation, loader order,
 pruning, and random-control streams are recorded for each unit. Deterministic algorithms
 are enabled, and the execution environment is pinned to
-\texttt{torch}~2.10.0, \texttt{torchvision}~0.25.0, \texttt{timm}~1.0.21,
-\texttt{torch-pruning}~1.6.1, and \texttt{numpy}~2.2.4, installed at run start
+\texttt{torch}~2.10.0~\cite{torchsoftware,paszke}, \texttt{torchvision}~0.25.0~\cite{visionsoftware}, \texttt{timm}~1.0.21~\cite{timmsoftware},
+\texttt{torch-pruning}~1.6.1~\cite{pruningsoftware,fang2023_depgraph}, and \texttt{numpy}~2.2.4~\cite{numpysoftware,harris}, installed at run start
 so the dependency set is explicit in each run log. The technical pilot used seed 2025 and contributed no
 scientific outcome. The split and calibration selection used separate fixed
 seeds (12026 and 22026). No independent same-seed training replay was performed to test bitwise reproducibility.
@@ -441,14 +441,14 @@ technical reports, which are kept accuracy-free by design.
 \includegraphics[width=\textwidth]{pareto_accuracy_macs.pdf}
 \caption{Sealed-test top-1 accuracy versus achieved MAC reduction. Each marker
 represents one of 144 pruning jobs across 13 architecture--seed units. All jobs
-passed the technical gate. Panels have independent axes and show each observed architecture--target combination. Markers at identical coordinates overlap.}
+passed the technical gate. Panels have independent axes and show each observed architecture--target combination. Markers at identical coordinates overlap. OpenAI Codex assisted with the plotting code.}
 \label{fig:pareto}
 \end{figure*}
 
 Table~\ref{tab:units} and Table~\ref{tab:budget} establish that realized
 compression matched every registered target within 0.66 percentage points, so
 every accuracy comparison below is made at a matched realized budget. The
-primary quality comparison pairs each pruning job with its dense recovery control.
+primary quality comparison pairs each pruning job with its dense recovery control. Figure~\ref{fig:pareto} shows the individual pruning jobs at their achieved budgets.
 
 \emph{Primary comparison.} Against seed-matched dense recovery controls
 (73.63\% VGG16-BN and 78.29\% ResNet34), mean losses across the four core
@@ -514,11 +514,11 @@ These two within-seed contrasts are zero by construction of the realized artifac
 \caption{Seed-to-seed spread (maximum minus minimum) of sealed-test top-1
 accuracy for the 32 registered architecture--condition--target cells. U and P
 denote unprotected and sensitivity-protected roots. Marker shape identifies
-the MAC target. VGG16-BN and ResNet34 use five seeds and MobileNetV3-Small uses three.}
+the MAC target. VGG16-BN and ResNet34 use five seeds and MobileNetV3-Small uses three. OpenAI Codex assisted with the plotting code.}
 \label{fig:seed}
 \end{figure*}
 
-Within an architecture and target, seed-to-seed spreads of sealed accuracy
+Figure~\ref{fig:seed} shows that within an architecture and target, seed-to-seed spreads of sealed accuracy
 stay below 1.2 points for all 24 VGG16-BN and ResNet34 condition-target cells
 (largest: 1.18 VGG16-BN, 0.88 ResNet34). MobileNetV3-Small is the exception:
 its largest spread is 5.38 points (progressive unprotected) and three further
@@ -529,7 +529,7 @@ cells exceed 3 points, so three seeds do not establish a reliable ranking for de
 \begin{figure*}[htbp]
 \centering
 \includegraphics[width=.92\textwidth]{hardware_scatter.pdf}
-\caption{Achieved MAC reduction and measured latency ratio across 288 retained pairs. Panels separate batch sizes. Each point represents one checkpoint measurement relative to its bracketing dense control. Only MobileNet contributed at batch 32.}
+\caption{Achieved MAC reduction and measured latency ratio across 288 retained pairs. Panels separate batch sizes. Each point represents one checkpoint measurement relative to its bracketing dense control. Only MobileNet contributed at batch 32. OpenAI Codex assisted with the plotting code.}
 \label{fig:latency}
 \end{figure*}
 
@@ -666,13 +666,13 @@ in this paper.
 This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
 
 \section*{Data availability}
-The public repository contains the registry, per-unit technical reports, sealed outcomes for all 170 jobs, paired hardware measurements, and supplementary tables. The file \path{results/PROVENANCE.json} records file digests. Run \path{reproduce.py} to check the headline values. The analysis scripts under \path{paper/} regenerate the contrasts, figures and supplements. The repository is available at \url{https://github.com/AT-14/secure-model-pruning-artifacts}. Checkpoint payloads and the digest-verified
+The released measurements are available in the versioned GitHub results directory~\cite{artifactdata}. The public repository contains the registry, per-unit technical reports, sealed outcomes for all 170 jobs, paired hardware measurements, and supplementary tables. The file \path{results/PROVENANCE.json} records file digests. Run \path{reproduce.py} to check the headline values. The analysis scripts under \path{paper/} regenerate the contrasts, figures and supplements. The repository is available at \url{https://github.com/AT-14/secure-model-pruning-artifacts}. Checkpoint payloads and the digest-verified
 execution chain are retained
 in a private evidence set, available from the corresponding author on request.
 
 \section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
 During the preparation of this work, the authors used OpenCode for code implementation, artifact preparation,
-and drafting. Claude assisted with manuscript review, and OpenAI Codex assisted with editorial revision and analysis of released artifacts. After using these tools, the authors reviewed and
+and drafting. Claude assisted with manuscript review, and OpenAI Codex assisted with editorial revision and with code for analyzing the released data and plotting Figures 1--3. After using these tools, the authors reviewed and
 edited the content as needed and take full responsibility for the content of
 the publication.
 
