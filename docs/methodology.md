@@ -49,6 +49,6 @@ implementation, then apply 30 epochs of recovery when inheriting weights. The fr
 
 ## How the rules evolved
 
-The authors internally froze version 1.0 on 19 September 2026. The manuscript records that amendments 001–013 preceded inspection of comparative outcomes. Amendment 014 documented collection of run records, handling of missing measurements, and sealed evaluation. The
+The authors report an internal freeze of version 1.0 on 19 September 2026 and describe amendments 001–013 as preceding inspection of comparative outcomes. The public repository includes outcomes alongside the manuscript. The protocol locks are private and no public log dates the first inspection. Amendment 014 documented collection of run records, handling of missing measurements, and sealed evaluation. The
 sealed evaluation was executed once, on a GPU-matched environment, under a
 frozen authorization listing its exact inputs before any score was read.

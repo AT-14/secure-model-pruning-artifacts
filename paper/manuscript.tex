@@ -42,7 +42,7 @@ mean accuracy losses across the four core conditions for VGG16-BN and ResNet34 w
 at 25\%, and 0.85 and 0.97 at 40\%. At 40\%, mean top-1 accuracy under progressive pruning was 0.43 points lower on VGG16-BN and 0.80 points lower on ResNet34 than under one-shot pruning, averaging over protection levels. On MobileNetV3-Small,
 protection increased mean loss by 3.2 points for one-shot and 11.2 points for progressive pruning.
 Three seeds limit the reliability of this ranking. On an NVIDIA T4, the pooled
-median batch-1 latency ratio was 0.971, inside the prespecified descriptive
+median batch-1 latency ratio was 0.971, inside the internally specified descriptive
 $\pm3\%$ band. Across retained pairs, MAC reduction had little linear association
 with latency ratio ($r=-0.07$). No valid batch-128 throughput measurement was
 available. We release the paired accuracy tiers, hardware summaries, and analysis inputs.
@@ -208,12 +208,7 @@ trade-offs. For example, NetAdapt~\cite{yang2018_netadapt} chooses models under 
 \section{Methodology}
 \label{sec:method}
 
-The authors internally froze the protocol on 2026-09-19 (v1.0) and extended it through fourteen dated amendments (effective v1.14); amendments 001--013
-were effective before any comparative outcome was
-inspected, and amendment 014 (2026-11-07) documents how run records were collected, how summaries handled missing
-measurements, and how one hosted evaluation program scored the frozen checkpoints
-on the withheld test set. This amendment concerned collection and evaluation
-tooling and retained the original treatments, eligibility criteria, and analysis rules. Throughout this paper, ``prespecified'' and ``registered'' refer to decisions documented in this internally frozen protocol and its dated amendments. Code that defines the intervention is
+The authors report an internal protocol freeze on 19 September 2026 (v1.0), followed by fourteen dated amendments (v1.14). In the authors' account, amendments 001--013 took effect before comparative outcomes were inspected. The protocol locks are private. The public artifact release contains the manuscript and outcome summaries together and provides no dated record of the first inspection of comparative results. Throughout this paper, ``prespecified'' and ``registered'' refer to the internal plan. Amendment 014 (7 November 2026) documented run-record collection, handling of missing measurements, and the sealed evaluation of frozen checkpoints. It retained the original treatments, eligibility criteria, and analysis rules. Code that defines the intervention is
 hash-locked; the runner records the SHA-256 of its own source and of every input, and a shared
 execution lock prevents the intervention code from changing between conditions.
 
