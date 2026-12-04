@@ -10,7 +10,9 @@ exactly once, blind**, against a withheld 10,000-image test set.
 
 ## Headline results (sealed test)
 
-Secondary comparison with the original dense model (changes computed before rounding).
+Across the same four core conditions, mean paired losses against dense recovery were 0.38 and 0.51 points at 25% MAC reduction and 0.85 and 0.97 at 40% for VGG16-BN and ResNet34, respectively.
+
+The table below gives the secondary comparison with the original dense model. The 25% column averages four core conditions and the 40% column includes four additional controls (changes computed before rounding).
 The primary endpoint uses the seed-matched dense recovery control.
 
 | Architecture | Dense | 25% MACs cut | 40% MACs cut |
@@ -26,7 +28,7 @@ The primary endpoint uses the seed-matched dense recovery control.
   latency ratio 0.97–0.98; Pearson r = −0.07), while checkpoint size drops
   to 0.61–0.66 of dense.
 
-Run `python paper/analysis_tables.py` to regenerate the paired accuracy tiers, registered-model contrasts, and architecture-specific hardware tables. No valid batch-128 primary throughput estimate was available.
+Run `python paper/analysis_tables.py` to regenerate the paired accuracy tiers, internally specified model contrasts, and architecture-specific hardware tables. Run `python paper/analysis_supplement.py` for secondary endpoints, resource measurements, root counts and planned versus retained coverage. No valid batch-128 primary throughput estimate was available.
 
 The [Editorial Manager source archive](paper/neurocomputing-source.zip) contains the manuscript, tables, and vector figures in a single directory. Upload [highlights](paper/highlights.txt) separately.
 

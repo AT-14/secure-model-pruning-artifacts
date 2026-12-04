@@ -1,6 +1,6 @@
 # Neurocomputing submission review
 
-## Professor’s comments
+## Earlier manuscript revision (superseded page and table numbers)
 
 | Point | Disposition in the revised manuscript |
 |---|---|
@@ -23,8 +23,31 @@
 - Linked the dataset and model families to their original publications. The final manuscript contains 22 cited bibliography entries, a corresponding-author email, six keywords, CRediT roles, funding, competing-interest, data-availability and AI-use statements. The separate file has five highlights, each at most 77 characters.
 - Built the figures directly from the measured rows as vector PDFs. Compiled the flat LaTeX source ZIP in a clean directory and compared the extracted PDF text with the repository build. The 12-page build resolves its figure, table, section and bibliography references.
 
-## Author sign-off
+## Final submission audit, 4 December 2026
 
-Use the manuscript and files from the same revision. The corresponding author should confirm the author declarations with the coauthor, complete the live portal fields, and inspect the portal-generated PDF before final approval. The journal-specific guide could not be retrieved during this check. Article-type-specific prompts, declarations and other upload fields therefore remain subject to the live submission workflow. The journal decides suitability and acceptance.
+The current paper, source archive and supplements should be taken from the same commit.
 
-[Elsevier’s Editorial Manager LaTeX instructions](https://www.elsevier.support/publishing/answer/how-to-submit-a-latex-file-in-editorial-manager) · [Neurocomputing Guide for Authors](https://www.sciencedirect.com/journal/neurocomputing/publish/guide-for-authors) · [Wang et al., publisher record](https://doi.org/10.1287/ijoc.2024.0991)
+| Review point | Finding and disposition |
+|---|---|
+| Secondary quality endpoints | All 170 released rows contain the metrics. S1 reports all 38 architecture/condition/target means including dense comparators. S2 gives the corresponding 3,800 class means. The class-wise correct counts reproduce top-1 for every job. No new test predictions were generated. |
+| Parameters, memory and size | S3 reports absolute counts, bytes, peak allocated bytes and paired ratios across the retained populations. The matched-random comparison leaves a parameter imbalance, especially on ResNet34. |
+| Four versus eight conditions | Corrected the primary summary to the same four cells at both targets. The 40% losses from the released scores are 0.848 and 0.9725 pp. The eight-condition results are explicitly secondary to that comparison. |
+| Schedule | Added progressive-minus-one-shot contrasts at each target and protection level and reported the 40% result in the abstract. Checked the model interval half-widths (about 0.289 pp for contrasts, 0.343 for cell means). |
+| Hardware completeness | The 144 planned jobs per batch across five sessions yield 2,160 planned measurements. Retained 216/720 at batch 1, 72/720 at batch 32 and 0/720 at batch 128. Only MobileNet contributes batch-32 data. The coverage table includes every session, even when zero pairs survived. |
+| MobileNet | The 45.48% dense mean reproduces. The released constructor retains the default downsampling stem. The paper describes the resulting limitation. A stem change would be a separate experiment. |
+| Timing, registration and determinism | Identified the internal protocol freeze and post-release model fit. Documented deterministic settings and the absence of an independent same-seed replay. |
+| Root overlap | S4 gives the audited set size for all 13 seeds/architectures and the two VGG digest coincidences. Exact root identities and intersections require the private manifests. Distinct digests do not establish disjoint sets. |
+| Other scientific claims | Reproduced the maximum paired losses of 1.91 and 2.10 pp and Pearson r = −0.068625. Added a batch-stratified scatter plot and qualified the interpretation. Added the difference between NetAdapt’s measured platform target and this study’s MAC targets. |
+| Presentation | Enabled line numbers; revised keywords, MobileNet wording, seeds per architecture, the results opening and data availability. Separated Figure 1 by architecture and target and moved the Figure 2 legend outside the panels. |
+| Files and references | Five highlight bullets already existed and fit within 85 characters. Added a cover letter for author review. Checked titles against publication records and corrected the historical venue for reference 15. Both ORCIDs already appear in CITATION.cff. Retained the cited repository URL. |
+| AI disclosure | Moved research implementation and analytic uses into Methods and identified manuscript review in the writing declaration. The authors must verify exact tools, versions where known, use and oversight. |
+
+### Verification and upload
+
+The 15 headline checks passed. Both notebook analyses reproduced the released JSON summaries. All 170 unique sealed IDs match the registry and represent 168 distinct checkpoint digests. The released aggregates support the public analysis. The original training and timing require private inputs and the original environment. The missing batch-128 endpoint remains missing.
+
+Use `paper/neurocomputing-source.zip` for editable LaTeX, `paper/manuscript.pdf` for visual comparison, `paper/supplementary-tables.zip` for S1–S4, and the separate highlights in `paper/`. The cover letter was prepared separately for the corresponding author. The source archive has the class, tables and all three vector figures at its root.
+
+The investigation of pruning schedules and neural architectures fits the journal's stated scope. Elsevier requests a manuscript-preparation AI declaration and a Methods description when AI contributes to research. The current journal-specific author guide could not be retrieved. Required portal fields, article-type limits, file designations, declaration forms and the portal-generated PDF remain to be checked at upload. Treat line numbering and the cover letter as preparation choices pending that check. Confirm both affiliations, author approvals, declarations and ORCIDs with the coauthor. If available, release the two per-seed protected-root lists so that readers can verify the control comparison.
+
+[Journal scope](https://shop.elsevier.com/journals/neurocomputing/0925-2312) · [Guide for Authors](https://www.sciencedirect.com/journal/neurocomputing/publish/guide-for-authors) · [Elsevier LaTeX submission help](https://www.elsevier.support/publishing/answer/how-to-submit-a-latex-file-in-editorial-manager) · [AI disclosure policy](https://www.elsevier.com/en-gb/about/policies-and-standards/generative-ai-policies-for-journals) · [Reference 15](https://doi.org/10.1109/CVPR.2017.643)

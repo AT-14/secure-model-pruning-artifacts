@@ -21,8 +21,8 @@ abstract: >-
   architectures; protection outcomes on MobileNet vary by schedule across three seeds. The
   observed correlation of MAC reduction with latency ratio is near zero.
 keywords:
-  - deterministic training
-  - model pruning
+  - structured channel pruning
+  - pruning schedule
   - hardware efficiency
   - reproducibility
   - CIFAR-100
