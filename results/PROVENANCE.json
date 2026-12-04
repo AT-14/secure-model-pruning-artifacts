@@ -30,11 +30,11 @@
       "origin": "early standalone timing harness on the same GPU"
     },
     "paper/manuscript.pdf": {
-      "sha256": "04fb0eb80d8b96a444523c3924fcc933108b8604acfc54614f7ef1e2a8937f18",
+      "sha256": "709321da857bd8e10e78c336eecb53e8c313c0fca26b8ffd810cc950e01cea8e",
       "origin": "compiled manuscript (Neurocomputing format)"
     },
     "paper/manuscript.tex": {
-      "sha256": "8109eaadfb3932b7294c6b9aba4ea01fbb47ef685412b678e842260513a839f4",
+      "sha256": "c6025851ae6762e8bf32d6adc45d0dc0dd28e67429b201f2a417165a7e4f611b",
       "origin": "manuscript LaTeX source (Neurocomputing format)"
     },
     "paper/highlights.txt": {
@@ -159,7 +159,7 @@
     },
     "paper/analysis_figures.py": {
       "origin": "vector plot generation from the release and per-unit reports",
-      "sha256": "71f2be1c6501f3da3943a4ca95bc299a923740878225e7945039a133b681ca7d"
+      "sha256": "97b2f1089593f90d474291fb41aff208c454421ce07e65eb11cd5031546e26cd"
     },
     "figures/pareto_accuracy_macs.pdf": {
       "origin": "derived by paper/analysis_figures.py",
@@ -171,7 +171,7 @@
     },
     "paper/neurocomputing-source.zip": {
       "origin": "flat journal source package verified by independent compilation",
-      "sha256": "a473629b73321442c526bfcf4bd0a6da2156459050e22fa75a6f198ea5ff7616"
+      "sha256": "ca8b71654bc8bdc5fad058fbaee97908a2ccdff4228cf20a7d60821f7779b80f"
     },
     "paper/analysis_supplement.py": {
       "origin": "analysis script for supplementary tables and coverage",
@@ -187,7 +187,7 @@
     },
     "figures/hardware_scatter.pdf": {
       "origin": "derived: retained hardware pairs by batch",
-      "sha256": "93a00025c33d614f2f42bcaefa11b7dc125412dc4c6c48b670644aabe27e71bb"
+      "sha256": "c80fd134583c0c43ff8316a64da3f2fa770d09d50a3969594299bfe9111fbca4"
     },
     "paper/supplementary-tables.zip": {
       "origin": "packaged supplementary tables S1 to S4 with definitions",
