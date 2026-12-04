@@ -26,13 +26,13 @@ implementation, then apply 30 epochs of recovery when inheriting weights. The fr
 1. **Core axis (at 25% and 40% MACs-reduction targets):** global-L2 ranking ×
    {one-shot, progressive four-stage schedule} × {protection on/off}.
    A local 10% probe measures the calibration-loss increase for each scorable root on 1,024 fixed examples. The protected condition excludes the top quarter of scored roots, rounded up, from direct pruning.
-2. **Ranking-alternative axes (40% only):** Taylor importance, random
-   protection (the shield list chosen at random — a control), and a uniform
+2. **Ranking-alternative axes (40% only):** Taylor importance, matched-random
+   protection (equal root count and closest direct root MAC total among the candidate sets examined), and a uniform
    local-L2 variant.
 3. **Weight-origin control (40% only):** the from-scratch condition trains the
    pruned *shape* from random weights, never inheriting the dense solution.
 4. **Recovery control:** the dense model retrained (no pruning) with the same
-   recovery budget, bounding how much of any change is "just extra training".
+   recovery budget, providing the seed-matched reference for accuracy loss. No pruned arm omitted recovery.
 
 ## The fixed rules (selected)
 
@@ -49,8 +49,6 @@ implementation, then apply 30 epochs of recovery when inheriting weights. The fr
 
 ## How the rules evolved
 
-The rules were frozen before any results existed. All later adjustments were
-tooling and process fixes recorded as 14 numbered amendments; none changed a
-measured quantity, a threshold, an eligibility rule, or a claim level. The
+The authors report an internal freeze of version 1.0 on 19 September 2026 and describe amendments 001–013 as preceding inspection of comparative outcomes. The public repository includes outcomes alongside the manuscript. The protocol locks are private and no public log dates the first inspection. Amendment 014 documented collection of run records, handling of missing measurements, and sealed evaluation. The
 sealed evaluation was executed once, on a GPU-matched environment, under a
 frozen authorization listing its exact inputs before any score was read.

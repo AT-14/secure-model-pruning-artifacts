@@ -22,15 +22,14 @@ The primary endpoint uses the seed-matched dense recovery control.
 | MobileNetV3-Small | 45.48% | — | 41.21% (−4.27 pp, heterogeneous) |
 
 - At 40% on VGG16-BN and ResNet34, both one-shot core conditions met the strict accuracy tier (≤1 pp loss against dense recovery). Both progressive conditions met the relaxed tier (≤2 pp).
-- **Protection shows no advantage** at matched budgets on the larger
-  architectures (−0.15 to +0.02 pp) and averaged −3.2 and −11.2 pp on MobileNet for one-shot and progressive pruning at 40% (three seeds).
+- On VGG16-BN and ResNet34, mean protected-minus-unprotected accuracy differences ranged from −0.15 to +0.02 pp when averaged across both targets within each schedule. On MobileNet at 40%, the differences were −3.2 pp for one-shot and −11.2 pp for progressive pruning (three seeds).
 - **The observed linear correlation of MAC reduction with latency ratio is near zero** (median
   latency ratio 0.97–0.98; Pearson r = −0.07), while checkpoint size drops
   to 0.61–0.66 of dense.
 
 Run `python paper/analysis_tables.py` to regenerate the paired accuracy tiers, internally specified model contrasts, and architecture-specific hardware tables. Run `python paper/analysis_supplement.py` for secondary endpoints, resource measurements, root counts and planned versus retained coverage. No valid batch-128 primary throughput estimate was available.
 
-The [Editorial Manager source archive](paper/neurocomputing-source.zip) contains the manuscript, tables, and vector figures in a single directory. Upload [highlights](paper/highlights.txt) separately.
+The [Editorial Manager source archive](paper/neurocomputing-source.zip) contains the manuscript, tables, and vector figures in a single directory. The [supplementary tables S1–S4](paper/supplementary-tables.zip) and [highlights](paper/highlights.txt) are separate upload files.
 
 ## Verify in one command
 

@@ -48,8 +48,7 @@ corresponding author on request.
 
 ## Scope of the released measurements
 
-- The sealed test was evaluated once, blind, after all design decisions; the
-  numbers here are from that single evaluation.
+- The authors report one blinded sealed-test evaluation. The release provides its outcomes. The protocol locks and inspection history are outside the public artifact set.
 - Statistical stance is descriptive (paired comparisons; no rejection-based
   confirmatory claims with five seeds).
 - Hardware conclusions rest on the pairs that passed strict validity gates;

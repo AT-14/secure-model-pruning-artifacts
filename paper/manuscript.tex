@@ -8,6 +8,7 @@
 \usepackage{booktabs}
 \usepackage{textcomp}
 \usepackage{bm}
+\usepackage{placeins}
 \usepackage{lineno}
 \usepackage{url}
 \renewcommand{\encodingdefault}{OT1}
@@ -38,10 +39,10 @@ MAC reduction, and on MobileNetV3-Small across three seeds at 40\%. A single
 sealed-test evaluation covered 170 logical jobs. Achieved reductions were within
 0.66 percentage points of target. Relative to seed-matched dense recovery controls,
 mean accuracy losses across the four core conditions for VGG16-BN and ResNet34 were 0.38 and 0.51 percentage points
-at 25\%, and 0.85 and 0.97 at 40\%. At 40\%, progressive pruning averaged 0.43 and 0.80 points lower than one-shot pruning, respectively, across protection levels. On MobileNetV3-Small,
+at 25\%, and 0.85 and 0.97 at 40\%. At 40\%, mean top-1 accuracy under progressive pruning was 0.43 points lower on VGG16-BN and 0.80 points lower on ResNet34 than under one-shot pruning, averaging over protection levels. On MobileNetV3-Small,
 protection increased mean loss by 3.2 points for one-shot and 11.2 points for progressive pruning.
 Three seeds limit the reliability of this ranking. On an NVIDIA T4, the pooled
-median batch-1 latency ratio was 0.971, inside the prespecified descriptive
+median batch-1 latency ratio was 0.971, inside the internally specified descriptive
 $\pm3\%$ band. Across retained pairs, MAC reduction had little linear association
 with latency ratio ($r=-0.07$). No valid batch-128 throughput measurement was
 available. We release the paired accuracy tiers, hardware summaries, and analysis inputs.
@@ -81,9 +82,7 @@ reduction can behave quite differently on those axes.
 A third gap concerns protection itself. When a criterion is introduced together
 with the protection it enables, any observed benefit is confounded with a
 capacity effect, because protected models may simply retain more parameters than
-unprotected ones. A defensible protection claim therefore requires a control that
-protects a comparable number of roots at a comparable MAC contribution but
-carries no sensitivity information.
+unprotected ones. A random-protection control can match root count and approximate the direct MAC contribution of the selected roots. Differences in retained parameters can still affect the accuracy comparison.
 
 This paper reports a prespecified, controlled decomposition of structured pruning
 on CIFAR-100, executed under a single seeded protocol so that each
@@ -124,7 +123,7 @@ results alongside positive ones.
 
 The remainder of the paper is organized as follows. Section~\ref{sec:related}
 positions the work against structured pruning, sensitivity-aware criteria, and
-platform-aware compression. Section~\ref{sec:method} describes the deterministic
+platform-aware compression. Section~\ref{sec:method} describes the seeded
 protocol, the pruning and budget-matching procedure, and the protection rule.
 Section~\ref{sec:setup} states the experimental matrix and measurement protocol.
 Sections~\ref{sec:results} and~\ref{sec:discussion} present and interpret the
@@ -172,7 +171,7 @@ parameters or a larger MAC share than unprotected ones, an apparent benefit may
 only reflect additional capacity. Our protocol therefore pairs the
 sensitivity-selected protected condition with a random-protection control that
 protects the same number of eligible roots at a matched baseline MAC
-contribution, and evaluates both at the same achieved compression.
+contribution, and evaluates both at matched achieved compression. The resulting networks can retain different numbers of parameters.
 
 \subsection{Retraining and the Value of the Pruned Architecture}
 The retraining regime matters as much as the criterion. Pruned architectures
@@ -209,12 +208,7 @@ trade-offs. For example, NetAdapt~\cite{yang2018_netadapt} chooses models under 
 \section{Methodology}
 \label{sec:method}
 
-The authors internally froze the protocol on 2026-09-19 (v1.0) and extended it through fourteen dated amendments (effective v1.14); amendments 001--013
-were effective before any comparative outcome was
-inspected, and amendment 014 (2026-11-07) documents how run records were collected, how summaries handled missing
-measurements, and how one hosted evaluation program scored the frozen checkpoints
-on the withheld test set. This amendment concerned collection and evaluation
-tooling and retained the original treatments, eligibility criteria, and analysis rules. Code that defines the intervention is
+The authors report an internal protocol freeze on 19 September 2026 (v1.0), followed by fourteen dated amendments (v1.14). In the authors' account, amendments 001--013 took effect before comparative outcomes were inspected. The protocol locks are private. The public artifact release contains the manuscript and outcome summaries together and provides no dated record of the first inspection of comparative results. Throughout this paper, ``prespecified'' and ``registered'' refer to the internal plan. Amendment 014 (7 November 2026) documented run-record collection, handling of missing measurements, and the sealed evaluation of frozen checkpoints. It retained the original treatments, eligibility criteria, and analysis rules. Code that defines the intervention is
 hash-locked; the runner records the SHA-256 of its own source and of every input, and a shared
 execution lock prevents the intervention code from changing between conditions.
 
@@ -265,8 +259,8 @@ outcomes are observed.
 \label{sec:method:schedule}
 
 The one-shot schedule reaches the final structure before recovery epoch 1. The
-progressive schedule reaches cumulative fractions of 25\%, 50\%, 75\%, and 100\%
-of its final achieved-MAC target before recovery epochs 1, 8, 16, and 23, so
+progressive schedule targets cumulative fractions of 25\%, 50\%, 75\%, and 100\%
+of its final requested MAC reduction before recovery epochs 1, 8, 16, and 23, so
 recovery takes place between pruning events and the label ``progressive'' is
 warranted. At each stage the importance scores are recomputed from the current
 recovered weights while the protected-root set stays fixed from the dense
@@ -344,26 +338,24 @@ hardware measurement blocks.
 \label{sec:setup:training}
 
 Dense training runs 160 epochs with batch size 128, SGD at learning rate 0.1,
-momentum 0.9, and weight decay $5\times10^{-4}$, with a single cosine decay to
-zero. Augmentation is a random $32\times32$ crop with four-pixel reflection padding and a
+momentum 0.9, and weight decay $5\times10^{-4}$, with learning rate $0.1[1+\cos(\pi(e-1)/160)]/2$ at epoch $e=1,\ldots,160$. Augmentation is a random $32\times32$ crop with four-pixel reflection padding and a
 horizontal flip. The checkpoint with the highest validation top-1 is retained,
-and the earliest epoch wins an exact tie. Every dense and pruned recovery branch
+and the earliest epoch wins an exact tie. Every inherited dense or pruned recovery branch
 runs 30 epochs with SGD at learning rate 0.01 and the same momentum and weight
 decay, under one cosine schedule spanning all 30 epochs, with no method-specific
 tuning, early stopping, or extra batch-normalization recalibration. Final
-checkpoint selection is restricted to epochs 23--30. SGD is rebuilt with empty
+checkpoint selection for these recovery branches uses the highest validation top-1 across epochs 23--30, taking the earliest exact tie. SGD is rebuilt with empty
 momentum before epochs 1, 8, 16, and 23 while the global cosine continues without
 restart, and all branches of a unit share the same epoch-specific minibatch order
 and augmentation stream. The from-scratch control uses the channel configuration produced by unprotected
 one-shot global $L_2$ pruning at the 40\% target. It reinitializes the retained modules
-and trains them for 190 epochs under the baseline optimizer and
-augmentation policy; it is exploratory because equal epoch counts do not imply
+and trains them for 190 epochs under the baseline optimizer and augmentation policy, using the final checkpoint; it is exploratory because equal epoch counts do not imply
 equal optimization compute.
 
 \subsection{Hardware Measurement Protocol}
 \label{sec:setup:hardware}
 
-Measurements are taken on NVIDIA T4 allocations in FP32 with eager
+Measurements were run in Kaggle notebooks on NVIDIA T4 allocations in FP32 with eager
 PyTorch/cuDNN, contiguous NCHW inputs, \texttt{model.eval()}, and inference mode,
 with inputs resident on the GPU; loading, serialization, augmentation, transfer,
 and model construction are outside the timed regions. Each checkpoint and each
@@ -534,6 +526,13 @@ cells exceed 3 points, so three seeds do not establish a reliable ranking for de
 
 \subsection{Hardware Efficiency}
 \label{sec:results:hardware}
+\begin{figure*}[htbp]
+\centering
+\includegraphics[width=.92\textwidth]{hardware_scatter.pdf}
+\caption{Achieved MAC reduction and measured latency ratio across 288 retained pairs. Panels separate batch sizes. Each point represents one checkpoint measurement relative to its bracketing dense control. Only MobileNet contributed at batch 32.}
+\label{fig:latency}
+\end{figure*}
+
 The authenticated hardware aggregate contains 288 paired
 latency/throughput/memory measurements from 42 protocol-valid blocks across
 four contributing sessions. The aggregate lists all 15 jobs from five scheduled
@@ -568,13 +567,7 @@ used 25 warm-ups and 100 repeats per cell and lacked a dense comparator. Its
 5.7--6.2~ms median forward-pass timings do not satisfy the registered protocol
 and were excluded from endpoint and tier calculations.
 
-\begin{figure*}[htbp]
-\centering
-\includegraphics[width=.92\textwidth]{hardware_scatter.pdf}
-\caption{Achieved MAC reduction and measured latency ratio across 288 retained pairs. Panels separate batch sizes. Each point represents one checkpoint measurement relative to its bracketing dense control. Only MobileNet contributed at batch 32.}
-\label{fig:latency}
-\end{figure*}
-
+\FloatBarrier
 \section{Discussion}
 \label{sec:discussion}
 \subsection{What the Sealed Outcomes Do and Do Not Show}
@@ -582,7 +575,7 @@ At each target, the range of condition-mean accuracy was below one percentage
 point on both larger architectures. Nevertheless, the registered thresholds
 distinguish schedules at 40\%: both one-shot core conditions met the strict
 accuracy tier on VGG16-BN and ResNet34, whereas both progressive conditions
-met only the relaxed tier. Protection effects were small on these architectures
+met only the relaxed tier. At 25\% MAC reduction on ResNet34, progressive pruning also reduced mean top-1 accuracy relative to one-shot pruning. The progressive-minus-one-shot contrasts were $-0.478$ points without protection and $-0.602$ points with protection. Both pointwise 95\% Wald intervals excluded zero (Table~\ref{tab:schedule_contrasts}). Protection effects were small on these architectures
 under either schedule (Table~\ref{tab:model_contrasts}). On MobileNetV3-Small
 the observed protection loss depended strongly on schedule. Three exploratory
 seeds limit the reliability of its rankings. The design has no pruned arm
@@ -600,8 +593,7 @@ the experiment did not evaluate adversarial robustness or security.
 \label{sec:disc:controls}
 The matched random-protection control excludes the same number of roots and
 matches their baseline MAC contribution as closely as the eligible sets allow.
-Its comparison with sensitivity-based exclusion measures the value of the
-selection criterion at the achieved budget. The from-scratch control trains the
+This compares selection rules at matched root count and achieved MAC reduction. Differences in retained parameter counts remain a possible confound. The from-scratch control trains the
 same unprotected one-shot topology from a fresh initialization for 190 epochs;
 initialization and training trajectory both differ from the inherited branch.
 The dense recovery control receives the same 30-epoch recovery schedule as the
@@ -645,7 +637,7 @@ from every analysis reported here.
 \section{Conclusion}
 \label{sec:conclusion}
 On VGG16-BN and ResNet34, all eight core cells at 25\% MAC reduction met the
-strict accuracy tier relative to dense recovery. At 40\%, one-shot pruning
+strict accuracy tier relative to dense recovery. Within that tier, progressive pruning already yielded lower mean top-1 accuracy than one-shot pruning on ResNet34 at 25\%, with and without root protection. At 40\%, one-shot pruning
 retained the strict tier on both architectures with and without protection;
 progressive pruning met the relaxed tier. Protection offered little observed
 benefit on either larger architecture. The largest protected-minus-unprotected
@@ -671,7 +663,7 @@ personal relationships that could have appeared to influence the work reported
 in this paper.
 
 \section*{Funding}
-This research received no funding.
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
 
 \section*{Data availability}
 The public repository contains the registry, per-unit technical reports, sealed outcomes for all 170 jobs, paired hardware measurements, and supplementary tables. The file \path{results/PROVENANCE.json} records file digests. Run \path{reproduce.py} to check the headline values. The analysis scripts under \path{paper/} regenerate the contrasts, figures and supplements. The repository is available at \url{https://github.com/AT-14/secure-model-pruning-artifacts}. Checkpoint payloads and the digest-verified

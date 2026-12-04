@@ -92,7 +92,8 @@ def main():
         ax.set(title=f"Batch {batch}", xlabel="Achieved MAC reduction (%)")
     axes[0].set_ylabel("Paired latency ratio")
     axes[0].legend(loc="upper center", bbox_to_anchor=(1, -.28), ncol=3, frameon=False)
-    fig.savefig(FIGURES / "hardware_scatter.pdf", metadata=METADATA)
+    fig.savefig(FIGURES / "hardware_scatter.pdf", metadata=METADATA,
+                bbox_inches="tight", pad_inches=0.16)
     plt.close(fig)
 
 
